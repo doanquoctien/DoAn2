@@ -1,0 +1,147 @@
+<mxfile host="app.diagrams.net" agent="ClinicBooking-UML-Exporter">
+  <diagram id="seq_sd15" name="17 - SD-15 DanhGiaBacSiSauKham">
+    <mxGraphModel dx="933" dy="575" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1185" pageHeight="970" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sd_frame" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=196;height=26;fillColor=#ffffff;strokeColor=#111827;strokeWidth=1.4;align=left;verticalAlign=top;spacingLeft=8;fontFamily=Arial;fontSize=11;fontColor=#111827;" value="&lt;b&gt;sd&lt;/b&gt; DanhGiaBacSiSauKham" vertex="1">
+          <mxGeometry height="932" width="1115" x="40" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_bn" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=34;fillColor=#ffffff;strokeColor=#111827;strokeWidth=1.25;fontFamily=Arial;fontSize=10.5;fontColor=#111827;" value=":BenhNhan" vertex="1">
+          <mxGeometry height="870" width="139" x="94.5" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="v_2" parent="ll_bn" style="line;direction=south;html=1;strokeColor=#111827;strokeWidth=1.15;pointerEvents=0;" value="" vertex="1">
+          <mxGeometry height="34" width="2" x="5" as="geometry" />
+        </mxCell>
+        <mxCell id="v_3" parent="ll_bn" style="line;direction=south;html=1;strokeColor=#111827;strokeWidth=1.15;pointerEvents=0;" value="" vertex="1">
+          <mxGeometry height="34" width="2" x="132" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_sys" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=34;fillColor=#ffffff;strokeColor=#111827;strokeWidth=1.25;fontFamily=Arial;fontSize=10.5;fontColor=#111827;" value=":HeThongClinicBooking" vertex="1">
+          <mxGeometry height="870" width="176" x="358" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_tblLH" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=34;fillColor=#ffffff;strokeColor=#111827;strokeWidth=1.25;fontFamily=Arial;fontSize=10.5;fontColor=#111827;" value=":LichHen" vertex="1">
+          <mxGeometry height="870" width="143" x="656.5" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_tblDG" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};size=34;fillColor=#ffffff;strokeColor=#111827;strokeWidth=1.25;fontFamily=Arial;fontSize=10.5;fontColor=#111827;" value=":DanhGiaBacSi" vertex="1">
+          <mxGeometry height="870" width="162" x="929" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="v_4" parent="1" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};fillColor=#ffffff;strokeColor=#111827;strokeWidth=1.1;" value="" vertex="1">
+          <mxGeometry height="40" width="10" x="723" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="v_5" parent="1" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};fillColor=#ffffff;strokeColor=#111827;strokeWidth=1.1;" value="" vertex="1">
+          <mxGeometry height="40" width="10" x="1005" y="546" as="geometry" />
+        </mxCell>
+        <mxCell id="v_6" parent="1" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};fillColor=#ffffff;strokeColor=#111827;strokeWidth=1.1;" value="" vertex="1">
+          <mxGeometry height="40" width="10" x="1005" y="786" as="geometry" />
+        </mxCell>
+        <mxCell id="v_7" parent="1" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};fillColor=#ffffff;strokeColor=#111827;strokeWidth=1.1;" value="" vertex="1">
+          <mxGeometry height="676" width="10" x="441" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="v_8" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=62;height=20;fillColor=none;strokeColor=#111827;strokeWidth=1.15;align=left;verticalAlign=top;spacingLeft=6;fontFamily=Arial;fontSize=10;fontColor=#111827;" value="&lt;b&gt;break&lt;/b&gt;" vertex="1">
+          <mxGeometry height="100" width="394" x="120" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="v_9" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fillColor=#ffffff;strokeColor=none;fontFamily=Arial;fontSize=9.5;fontColor=#111827;spacingLeft=3;spacingRight=3;" value="[lh == null || lh.maBN != maBN]" vertex="1">
+          <mxGeometry height="17" width="217.5" x="188" y="312" as="geometry" />
+        </mxCell>
+        <mxCell id="v_10" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=62;height=20;fillColor=none;strokeColor=#111827;strokeWidth=1.15;align=left;verticalAlign=top;spacingLeft=6;fontFamily=Arial;fontSize=10;fontColor=#111827;" value="&lt;b&gt;break&lt;/b&gt;" vertex="1">
+          <mxGeometry height="100" width="456.4" x="120" y="428" as="geometry" />
+        </mxCell>
+        <mxCell id="v_11" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fillColor=#ffffff;strokeColor=none;fontFamily=Arial;fontSize=9.5;fontColor=#111827;spacingLeft=3;spacingRight=3;" value="[lh.trangThai != Completed || soSao &amp;lt; 1 || soSao &amp;gt; 5]" vertex="1">
+          <mxGeometry height="17" width="242" x="188" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="v_12" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=62;height=20;fillColor=none;strokeColor=#111827;strokeWidth=1.15;align=left;verticalAlign=top;spacingLeft=6;fontFamily=Arial;fontSize=10;fontColor=#111827;" value="&lt;b&gt;break&lt;/b&gt;" vertex="1">
+          <mxGeometry height="100" width="958" x="120" y="626" as="geometry" />
+        </mxCell>
+        <mxCell id="v_13" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fillColor=#ffffff;strokeColor=none;fontFamily=Arial;fontSize=9.5;fontColor=#111827;spacingLeft=3;spacingRight=3;" value="[daDanhGia == true]" vertex="1">
+          <mxGeometry height="17" width="139.5" x="188" y="628" as="geometry" />
+        </mxCell>
+        <mxCell id="v_14" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=44;height=18;fillColor=#ffffff;strokeColor=#111827;strokeWidth=1.25;align=left;verticalAlign=top;spacingLeft=6;fontFamily=Arial;fontSize=9.8;fontColor=#111827;" value="&lt;b&gt;ref&lt;/b&gt;" vertex="1">
+          <mxGeometry height="46" width="398" x="106" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="v_15" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=10.5;fontColor=#111827;" value="&lt;b&gt;DangNhapJWT(vaiTro == Patient)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="24" width="342" x="154" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="e_16" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=8;strokeColor=#111827;strokeWidth=1.15;rounded=0;html=1;fontFamily=Arial;fontSize=9.5;fontColor=#111827;labelBackgroundColor=#ffffff;verticalAlign=bottom;" value="guiDanhGia(maLichHen, soSao, nhanXet)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="169" y="190" as="sourcePoint" />
+            <mxPoint x="441" y="190" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_17" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=8;strokeColor=#111827;strokeWidth=1.15;rounded=0;html=1;fontFamily=Arial;fontSize=9.5;fontColor=#111827;labelBackgroundColor=#ffffff;verticalAlign=bottom;" value="timLichHen(maLichHen)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="451" y="230" as="sourcePoint" />
+            <mxPoint x="723" y="230" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_18" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;strokeColor=#111827;strokeWidth=1.15;rounded=0;html=1;fontFamily=Arial;fontSize=9.5;fontColor=#111827;labelBackgroundColor=#ffffff;verticalAlign=bottom;" value="lh(maBN, maBS, trangThai) = timLichHen">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="723" y="270" as="sourcePoint" />
+            <mxPoint x="451" y="270" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_19" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;strokeColor=#111827;strokeWidth=1.15;rounded=0;html=1;fontFamily=Arial;fontSize=9.5;fontColor=#111827;labelBackgroundColor=#ffffff;verticalAlign=bottom;" value="guiDanhGia : &amp;quot;404 / 403_KHONG_CO_QUYEN&amp;quot;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="441" y="356" as="sourcePoint" />
+            <mxPoint x="169" y="356" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_20" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;strokeColor=#111827;strokeWidth=1.15;rounded=0;html=1;fontFamily=Arial;fontSize=9.5;fontColor=#111827;labelBackgroundColor=#ffffff;verticalAlign=bottom;" value="guiDanhGia : &amp;quot;400_CHUA_KHAM_HOAC_SAO_LOI&amp;quot;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="441" y="474" as="sourcePoint" />
+            <mxPoint x="169" y="474" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_21" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=8;strokeColor=#111827;strokeWidth=1.15;rounded=0;html=1;fontFamily=Arial;fontSize=9.5;fontColor=#111827;labelBackgroundColor=#ffffff;verticalAlign=bottom;" value="kiemTraDaDanhGia(maLichHen)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="451" y="546" as="sourcePoint" />
+            <mxPoint x="1005" y="546" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_22" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;strokeColor=#111827;strokeWidth=1.15;rounded=0;html=1;fontFamily=Arial;fontSize=9.5;fontColor=#111827;labelBackgroundColor=#ffffff;verticalAlign=bottom;" value="daDanhGia = kiemTraDaDanhGia : Boolean">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="1005" y="586" as="sourcePoint" />
+            <mxPoint x="451" y="586" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_23" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;strokeColor=#111827;strokeWidth=1.15;rounded=0;html=1;fontFamily=Arial;fontSize=9.5;fontColor=#111827;labelBackgroundColor=#ffffff;verticalAlign=bottom;" value="guiDanhGia : &amp;quot;409_LICH_HEN_DA_DANH_GIA&amp;quot;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="441" y="672" as="sourcePoint" />
+            <mxPoint x="169" y="672" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_24" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fillColor=#ffffff;strokeColor=none;fontFamily=Arial;fontSize=9.5;fontColor=#111827;" value="{lh.trangThai == Completed &amp;amp;&amp;amp; 1 &amp;lt;= soSao &amp;lt;= 5}" vertex="1">
+          <mxGeometry height="19" width="307.8" x="292.1" y="746" as="geometry" />
+        </mxCell>
+        <mxCell id="e_25" edge="1" parent="1" style="endArrow=block;endFill=1;endSize=8;strokeColor=#111827;strokeWidth=1.15;rounded=0;html=1;fontFamily=Arial;fontSize=9.5;fontColor=#111827;labelBackgroundColor=#ffffff;verticalAlign=bottom;" value="themDanhGia(maLH, lh.maBS, maBN, soSao, nhanXet)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="451" y="786" as="sourcePoint" />
+            <mxPoint x="1005" y="786" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_26" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;strokeColor=#111827;strokeWidth=1.15;rounded=0;html=1;fontFamily=Arial;fontSize=9.5;fontColor=#111827;labelBackgroundColor=#ffffff;verticalAlign=bottom;" value="danhGiaMoi = themDanhGia : DanhGiaBacSi">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="1005" y="826" as="sourcePoint" />
+            <mxPoint x="451" y="826" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_27" edge="1" parent="1" style="endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;strokeColor=#111827;strokeWidth=1.15;rounded=0;html=1;fontFamily=Arial;fontSize=9.5;fontColor=#111827;labelBackgroundColor=#ffffff;verticalAlign=bottom;" value="guiDanhGia : (201, danhGiaMoi)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="441" y="866" as="sourcePoint" />
+            <mxPoint x="169" y="866" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,18 @@
+# .NET
+bin/
+obj/
+publish/
+backend/ClinicBooking.Api/wwwroot/
+*.user
+.vs/
+appsettings.Development.json
+# Node
+node_modules/
+dist/
+.env
+.env.local
+# Khác
+*.log
+.idea/
+.vscode/
+Thumbs.db

@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 26px;
+  --radius-4xl: 32px;
+  --radius: 14px;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #f0f9ff;
+    color: #334155;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Tiện ích bo góc & đổ bóng mềm Mẫu 3 — Soft Family Care */
+.avatar-tron,
+.bo-goc-vien {
+  border-radius: 9999px;
+}
+
+.bo-goc-huy-hieu {
+  border-radius: 14px;
+}
+
+.bo-goc-the {
+  border-radius: 20px;
+}
+
+.bo-goc-khung {
+  border-radius: 26px;
+}
+
+.bong-mem-gia-dinh {
+  box-shadow: 0 10px 25px rgba(2, 132, 199, 0.1);
+}

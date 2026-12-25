@@ -1,0 +1,11 @@
+{
+  "_ghi_chu": "Dán phần rules này vào cấu hình ESLint của dự án. Tắt camelcase, bắt buộc snake_case cho biến/hàm; PascalCase cho component; HANG_SO viết hoa.",
+  "rules": {
+    "camelcase": "off",
+    "id-match": [
+      "error",
+      "^([a-z][a-z0-9]*(_[a-z0-9]+)*|[A-Z][A-Za-z0-9]*|[A-Z][A-Z0-9]*(_[A-Z0-9]+)*|_)$",
+      { "properties": false, "onlyDeclarations": true }
+    ]
+  }
+}

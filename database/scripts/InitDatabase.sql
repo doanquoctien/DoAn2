@@ -1,0 +1,372 @@
+-- ============================================================================
+-- SCRIPT KHOI TAO CO SO DU LIEU: ClinicBookingDb (18 BANG CHUAN CLASS DIAGRAM)
+-- He thong Quan ly & Dat lich Kham benh Truc tuyen (Mo hinh O2O)
+-- ============================================================================
+
+IF DB_ID(N'ClinicBookingDb') IS NULL
+BEGIN
+    CREATE DATABASE ClinicBookingDb;
+END
+GO
+
+USE ClinicBookingDb;
+GO
+
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+
+DROP TABLE IF EXISTS ThanhToan;
+DROP TABLE IF EXISTS HoaDon;
+DROP TABLE IF EXISTS LichSuLichHen;
+DROP TABLE IF EXISTS DanhGiaBacSi;
+DROP TABLE IF EXISTS HoSoBenhAn;
+DROP TABLE IF EXISTS LichHen;
+DROP TABLE IF EXISTS HoSoNguoiThan;
+DROP TABLE IF EXISTS CaLamViec;
+DROP TABLE IF EXISTS MauLichDinhKy;
+DROP TABLE IF EXISTS CauHinhHeThong;
+DROP TABLE IF EXISTS BacSi;
+DROP TABLE IF EXISTS LeTan;
+DROP TABLE IF EXISTS QuanTriVien;
+DROP TABLE IF EXISTS NhanVien;
+DROP TABLE IF EXISTS BenhNhan;
+DROP TABLE IF EXISTS ChuyenKhoa;
+DROP TABLE IF EXISTS NguoiDung;
+DROP TABLE IF EXISTS VaiTro;
+GO
+
+-- 1. VaiTro
+CREATE TABLE VaiTro (
+    MaVaiTro INT IDENTITY(1,1) NOT NULL,
+    TenVaiTro NVARCHAR(50) NOT NULL,
+    MoTa NVARCHAR(255) NULL,
+    CONSTRAINT PK_VaiTro PRIMARY KEY (MaVaiTro),
+    CONSTRAINT UX_VaiTro_TenVaiTro UNIQUE (TenVaiTro)
+);
+GO
+
+-- 2. NguoiDung
+CREATE TABLE NguoiDung (
+    MaNguoiDung INT IDENTITY(1,1) NOT NULL,
+    MaVaiTro INT NOT NULL,
+    HoTen NVARCHAR(150) NOT NULL,
+    Email NVARCHAR(150) NOT NULL,
+    MatKhauMaHoa NVARCHAR(255) NOT NULL,
+    SoDienThoai NVARCHAR(20) NULL,
+    DangHoatDong BIT NOT NULL CONSTRAINT DF_NguoiDung_DangHoatDong DEFAULT 1,
+    NgayTao DATETIME2 NOT NULL CONSTRAINT DF_NguoiDung_NgayTao DEFAULT SYSUTCDATETIME(),
+    NgayCapNhat DATETIME2 NOT NULL CONSTRAINT DF_NguoiDung_NgayCapNhat DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT PK_NguoiDung PRIMARY KEY (MaNguoiDung),
+    CONSTRAINT UX_NguoiDung_Email UNIQUE (Email),
+    CONSTRAINT FK_NguoiDung_VaiTro FOREIGN KEY (MaVaiTro) REFERENCES VaiTro(MaVaiTro)
+);
+GO
+
+CREATE INDEX IX_NguoiDung_MaVaiTro ON NguoiDung(MaVaiTro);
+CREATE UNIQUE INDEX UX_NguoiDung_SoDienThoai ON NguoiDung(SoDienThoai) WHERE SoDienThoai IS NOT NULL;
+GO
+
+-- 3. BenhNhan
+CREATE TABLE BenhNhan (
+    MaBenhNhan INT NOT NULL,
+    GioiTinh NVARCHAR(20) NULL,
+    NgaySinh DATE NULL,
+    DiaChi NVARCHAR(300) NULL,
+    TienSuBenh NVARCHAR(1000) NULL,
+    NgayTao DATETIME2 NOT NULL CONSTRAINT DF_BenhNhan_NgayTao DEFAULT SYSUTCDATETIME(),
+    NgayCapNhat DATETIME2 NOT NULL CONSTRAINT DF_BenhNhan_NgayCapNhat DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT PK_BenhNhan PRIMARY KEY (MaBenhNhan),
+    CONSTRAINT FK_BenhNhan_NguoiDung FOREIGN KEY (MaBenhNhan) REFERENCES NguoiDung(MaNguoiDung)
+);
+GO
+
+-- 4. NhanVien
+CREATE TABLE NhanVien (
+    MaNguoiDung INT NOT NULL,
+    MaNhanVien NVARCHAR(30) NOT NULL,
+    NgayVaoLam DATE NOT NULL CONSTRAINT DF_NhanVien_NgayVaoLam DEFAULT CAST(SYSUTCDATETIME() AS DATE),
+    NgayTao DATETIME2 NOT NULL CONSTRAINT DF_NhanVien_NgayTao DEFAULT SYSUTCDATETIME(),
+    NgayCapNhat DATETIME2 NOT NULL CONSTRAINT DF_NhanVien_NgayCapNhat DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT PK_NhanVien PRIMARY KEY (MaNguoiDung),
+    CONSTRAINT UX_NhanVien_MaNhanVien UNIQUE (MaNhanVien),
+    CONSTRAINT FK_NhanVien_NguoiDung FOREIGN KEY (MaNguoiDung) REFERENCES NguoiDung(MaNguoiDung)
+);
+GO
+
+-- 5. LeTan
+CREATE TABLE LeTan (
+    MaLeTan INT NOT NULL,
+    QuayTiepDon NVARCHAR(100) NULL,
+    NgayTao DATETIME2 NOT NULL CONSTRAINT DF_LeTan_NgayTao DEFAULT SYSUTCDATETIME(),
+    NgayCapNhat DATETIME2 NOT NULL CONSTRAINT DF_LeTan_NgayCapNhat DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT PK_LeTan PRIMARY KEY (MaLeTan),
+    CONSTRAINT FK_LeTan_NhanVien FOREIGN KEY (MaLeTan) REFERENCES NhanVien(MaNguoiDung)
+);
+GO
+
+-- 6. QuanTriVien
+CREATE TABLE QuanTriVien (
+    MaQuanTriVien INT NOT NULL,
+    CapQuyen NVARCHAR(50) NOT NULL CONSTRAINT DF_QuanTriVien_CapQuyen DEFAULT N'ToanQuyen',
+    PhamViQuanTri NVARCHAR(100) NOT NULL CONSTRAINT DF_QuanTriVien_PhamViQuanTri DEFAULT N'HeThong',
+    NgayBoNhiem DATE NULL,
+    NgayTao DATETIME2 NOT NULL CONSTRAINT DF_QuanTriVien_NgayTao DEFAULT SYSUTCDATETIME(),
+    NgayCapNhat DATETIME2 NOT NULL CONSTRAINT DF_QuanTriVien_NgayCapNhat DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT PK_QuanTriVien PRIMARY KEY (MaQuanTriVien),
+    CONSTRAINT FK_QuanTriVien_NhanVien FOREIGN KEY (MaQuanTriVien) REFERENCES NhanVien(MaNguoiDung)
+);
+GO
+
+-- 7. ChuyenKhoa
+CREATE TABLE ChuyenKhoa (
+    MaChuyenKhoa INT IDENTITY(1,1) NOT NULL,
+    TenChuyenKhoa NVARCHAR(150) NOT NULL,
+    MoTa NVARCHAR(500) NULL,
+    DangHoatDong BIT NOT NULL CONSTRAINT DF_ChuyenKhoa_DangHoatDong DEFAULT 1,
+    NgayTao DATETIME2 NOT NULL CONSTRAINT DF_ChuyenKhoa_NgayTao DEFAULT SYSUTCDATETIME(),
+    NgayCapNhat DATETIME2 NOT NULL CONSTRAINT DF_ChuyenKhoa_NgayCapNhat DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT PK_ChuyenKhoa PRIMARY KEY (MaChuyenKhoa),
+    CONSTRAINT UX_ChuyenKhoa_TenChuyenKhoa UNIQUE (TenChuyenKhoa)
+);
+GO
+
+-- 8. BacSi
+CREATE TABLE BacSi (
+    MaBacSi INT IDENTITY(1,1) NOT NULL,
+    MaNguoiDung INT NOT NULL,
+    MaChuyenKhoa INT NOT NULL,
+    HocViChucDanh NVARCHAR(100) NULL,
+    PhongKham NVARCHAR(100) NULL,
+    PhiKham DECIMAL(18,2) NOT NULL,
+    SoNamKinhNghiem INT NOT NULL CONSTRAINT DF_BacSi_SoNamKinhNghiem DEFAULT 0,
+    DiemDanhGiaTB DECIMAL(3,2) NOT NULL CONSTRAINT DF_BacSi_DiemDanhGiaTB DEFAULT 0,
+    GioiThieu NVARCHAR(1000) NULL,
+    DuongDanAnh NVARCHAR(500) NULL,
+    DangHoatDong BIT NOT NULL CONSTRAINT DF_BacSi_DangHoatDong DEFAULT 1,
+    NgayTao DATETIME2 NOT NULL CONSTRAINT DF_BacSi_NgayTao DEFAULT SYSUTCDATETIME(),
+    NgayCapNhat DATETIME2 NOT NULL CONSTRAINT DF_BacSi_NgayCapNhat DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT PK_BacSi PRIMARY KEY (MaBacSi),
+    CONSTRAINT UX_BacSi_MaNguoiDung UNIQUE (MaNguoiDung),
+    CONSTRAINT CK_BacSi_PhiKham CHECK (PhiKham >= 0),
+    CONSTRAINT CK_BacSi_SoNamKinhNghiem CHECK (SoNamKinhNghiem >= 0),
+    CONSTRAINT FK_BacSi_NhanVien FOREIGN KEY (MaNguoiDung) REFERENCES NhanVien(MaNguoiDung),
+    CONSTRAINT FK_BacSi_ChuyenKhoa FOREIGN KEY (MaChuyenKhoa) REFERENCES ChuyenKhoa(MaChuyenKhoa)
+);
+GO
+
+CREATE INDEX IX_BacSi_MaChuyenKhoa ON BacSi(MaChuyenKhoa);
+GO
+
+-- 9. CauHinhHeThong
+CREATE TABLE CauHinhHeThong (
+    MaThamSo NVARCHAR(60) NOT NULL,
+    GiaTri NVARCHAR(200) NOT NULL,
+    MoTa NVARCHAR(500) NULL,
+    NgayCapNhat DATETIME2 NOT NULL CONSTRAINT DF_CauHinhHeThong_NgayCapNhat DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT PK_CauHinhHeThong PRIMARY KEY (MaThamSo)
+);
+GO
+
+-- 10. MauLichDinhKy
+CREATE TABLE MauLichDinhKy (
+    MaMauLich INT IDENTITY(1,1) NOT NULL,
+    MaBacSi INT NOT NULL,
+    LoaiDangKy NVARCHAR(30) NOT NULL CONSTRAINT DF_MauLichDinhKy_LoaiDangKy DEFAULT N'LichRanh',
+    ThuTrongTuan INT NOT NULL,
+    GioBatDau TIME(0) NOT NULL,
+    GioKetThuc TIME(0) NOT NULL,
+    ThoiLuongPhut INT NOT NULL CONSTRAINT DF_MauLichDinhKy_ThoiLuongPhut DEFAULT 30,
+    DangApDung BIT NOT NULL CONSTRAINT DF_MauLichDinhKy_DangApDung DEFAULT 0,
+    GhiChu NVARCHAR(500) NULL,
+    NgayTao DATETIME2 NOT NULL CONSTRAINT DF_MauLichDinhKy_NgayTao DEFAULT SYSUTCDATETIME(),
+    NgayCapNhat DATETIME2 NOT NULL CONSTRAINT DF_MauLichDinhKy_NgayCapNhat DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT PK_MauLichDinhKy PRIMARY KEY (MaMauLich),
+    CONSTRAINT CK_MauLichDinhKy_Thu CHECK (ThuTrongTuan BETWEEN 2 AND 8),
+    CONSTRAINT CK_MauLichDinhKy_Gio CHECK (GioKetThuc > GioBatDau),
+    CONSTRAINT FK_MauLichDinhKy_BacSi FOREIGN KEY (MaBacSi) REFERENCES BacSi(MaBacSi)
+);
+GO
+
+CREATE INDEX IX_MauLichDinhKy_MaBacSi ON MauLichDinhKy(MaBacSi);
+GO
+
+-- 11. CaLamViec
+CREATE TABLE CaLamViec (
+    MaCaLamViec INT IDENTITY(1,1) NOT NULL,
+    MaBacSi INT NOT NULL,
+    MaMauLich INT NULL,
+    NgayLamViec DATE NOT NULL,
+    GioBatDau TIME(0) NOT NULL,
+    GioKetThuc TIME(0) NOT NULL,
+    ThoiLuongPhut INT NOT NULL CONSTRAINT DF_CaLamViec_ThoiLuongPhut DEFAULT 30,
+    ThoiDiemBatDau DATETIME2 NULL,
+    ThoiDiemKetThuc DATETIME2 NULL,
+    ConTrong BIT NOT NULL CONSTRAINT DF_CaLamViec_ConTrong DEFAULT 1,
+    NgayTao DATETIME2 NOT NULL CONSTRAINT DF_CaLamViec_NgayTao DEFAULT SYSUTCDATETIME(),
+    NgayCapNhat DATETIME2 NOT NULL CONSTRAINT DF_CaLamViec_NgayCapNhat DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT PK_CaLamViec PRIMARY KEY (MaCaLamViec),
+    CONSTRAINT CK_CaLamViec_KhoangGio CHECK (GioKetThuc > GioBatDau),
+    CONSTRAINT UX_CaLamViec_BacSi_Ngay_GioBatDau UNIQUE (MaBacSi, NgayLamViec, GioBatDau),
+    CONSTRAINT FK_CaLamViec_BacSi FOREIGN KEY (MaBacSi) REFERENCES BacSi(MaBacSi),
+    CONSTRAINT FK_CaLamViec_MauLichDinhKy FOREIGN KEY (MaMauLich) REFERENCES MauLichDinhKy(MaMauLich)
+);
+GO
+
+CREATE INDEX IX_CaLamViec_MaBacSi_NgayLamViec ON CaLamViec(MaBacSi, NgayLamViec);
+GO
+
+-- 12. HoSoNguoiThan
+CREATE TABLE HoSoNguoiThan (
+    MaNguoiThan INT IDENTITY(1,1) NOT NULL,
+    MaBenhNhan INT NOT NULL,
+    HoTen NVARCHAR(150) NOT NULL,
+    MoiQuanHe NVARCHAR(50) NOT NULL,
+    SoDienThoai NVARCHAR(20) NULL,
+    GioiTinh NVARCHAR(20) NULL,
+    NgaySinh DATE NULL,
+    TienSuBenh NVARCHAR(500) NULL,
+    DangHoatDong BIT NOT NULL CONSTRAINT DF_HoSoNguoiThan_DangHoatDong DEFAULT 1,
+    NgayTao DATETIME2 NOT NULL CONSTRAINT DF_HoSoNguoiThan_NgayTao DEFAULT SYSUTCDATETIME(),
+    NgayCapNhat DATETIME2 NOT NULL CONSTRAINT DF_HoSoNguoiThan_NgayCapNhat DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT PK_HoSoNguoiThan PRIMARY KEY (MaNguoiThan),
+    CONSTRAINT FK_HoSoNguoiThan_BenhNhan FOREIGN KEY (MaBenhNhan) REFERENCES BenhNhan(MaBenhNhan)
+);
+GO
+
+CREATE INDEX IX_HoSoNguoiThan_MaBenhNhan ON HoSoNguoiThan(MaBenhNhan);
+GO
+
+-- 13. LichHen
+CREATE TABLE LichHen (
+    MaLichHen INT IDENTITY(1,1) NOT NULL,
+    MaSoLichHen NVARCHAR(30) NOT NULL,
+    MaBenhNhan INT NOT NULL,
+    MaCaLamViec INT NOT NULL,
+    MaBacSi INT NOT NULL,
+    MaNguoiThan INT NULL,
+    MaLichHenGoc INT NULL,
+    PhiKham DECIMAL(18,2) NOT NULL,
+    TrangThai NVARCHAR(30) NOT NULL CONSTRAINT DF_LichHen_TrangThai DEFAULT N'Confirmed',
+    MaQR NVARCHAR(128) NOT NULL,
+    SoThuTuKham INT NULL,
+    TrieuChung NVARCHAR(500) NULL,
+    LyDoHuy NVARCHAR(300) NULL,
+    ThoiGianHuy DATETIME2 NULL,
+    ThoiGianDaKham DATETIME2 NULL,
+    DaNhac24Gio BIT NOT NULL CONSTRAINT DF_LichHen_DaNhac24Gio DEFAULT 0,
+    DaNhac2Gio BIT NOT NULL CONSTRAINT DF_LichHen_DaNhac2Gio DEFAULT 0,
+    NgayTao DATETIME2 NOT NULL CONSTRAINT DF_LichHen_NgayTao DEFAULT SYSUTCDATETIME(),
+    NgayCapNhat DATETIME2 NOT NULL CONSTRAINT DF_LichHen_NgayCapNhat DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT PK_LichHen PRIMARY KEY (MaLichHen),
+    CONSTRAINT UX_LichHen_MaSoLichHen UNIQUE (MaSoLichHen),
+    CONSTRAINT UX_LichHen_MaQR UNIQUE (MaQR),
+    CONSTRAINT CK_LichHen_PhiKham CHECK (PhiKham >= 0),
+    CONSTRAINT CK_LichHen_TrangThai CHECK (TrangThai IN (N'Pending', N'Confirmed', N'CheckedIn', N'Completed', N'Cancelled', N'NoShow', N'Expired')),
+    CONSTRAINT FK_LichHen_BenhNhan FOREIGN KEY (MaBenhNhan) REFERENCES BenhNhan(MaBenhNhan),
+    CONSTRAINT FK_LichHen_CaLamViec FOREIGN KEY (MaCaLamViec) REFERENCES CaLamViec(MaCaLamViec),
+    CONSTRAINT FK_LichHen_BacSi FOREIGN KEY (MaBacSi) REFERENCES BacSi(MaBacSi),
+    CONSTRAINT FK_LichHen_HoSoNguoiThan FOREIGN KEY (MaNguoiThan) REFERENCES HoSoNguoiThan(MaNguoiThan),
+    CONSTRAINT FK_LichHen_LichHenGoc FOREIGN KEY (MaLichHenGoc) REFERENCES LichHen(MaLichHen)
+);
+GO
+
+CREATE INDEX IX_LichHen_MaBenhNhan ON LichHen(MaBenhNhan);
+CREATE INDEX IX_LichHen_MaBacSi ON LichHen(MaBacSi);
+CREATE UNIQUE INDEX UX_LichHen_MaCaLamViec_HoatDong ON LichHen(MaCaLamViec) WHERE TrangThai <> N'Cancelled';
+GO
+
+-- 14. HoSoBenhAn
+CREATE TABLE HoSoBenhAn (
+    MaHoSoBenhAn INT IDENTITY(1,1) NOT NULL,
+    MaLichHen INT NOT NULL,
+    ChanDoan NVARCHAR(1000) NOT NULL,
+    DonThuoc NVARCHAR(2000) NULL,
+    LoiDanGhiChu NVARCHAR(1000) NULL,
+    NgayTaiKham DATE NULL,
+    DaNhacTaiKham BIT NOT NULL CONSTRAINT DF_HoSoBenhAn_DaNhacTaiKham DEFAULT 0,
+    NgayTao DATETIME2 NOT NULL CONSTRAINT DF_HoSoBenhAn_NgayTao DEFAULT SYSUTCDATETIME(),
+    NgayCapNhat DATETIME2 NOT NULL CONSTRAINT DF_HoSoBenhAn_NgayCapNhat DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT PK_HoSoBenhAn PRIMARY KEY (MaHoSoBenhAn),
+    CONSTRAINT UX_HoSoBenhAn_MaLichHen UNIQUE (MaLichHen),
+    CONSTRAINT FK_HoSoBenhAn_LichHen FOREIGN KEY (MaLichHen) REFERENCES LichHen(MaLichHen)
+);
+GO
+
+-- 15. DanhGiaBacSi
+CREATE TABLE DanhGiaBacSi (
+    MaDanhGia INT IDENTITY(1,1) NOT NULL,
+    MaLichHen INT NOT NULL,
+    MaBacSi INT NOT NULL,
+    MaBenhNhan INT NOT NULL,
+    SoSao INT NOT NULL,
+    NhanXet NVARCHAR(1000) NULL,
+    NgayTao DATETIME2 NOT NULL CONSTRAINT DF_DanhGiaBacSi_NgayTao DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT PK_DanhGiaBacSi PRIMARY KEY (MaDanhGia),
+    CONSTRAINT UX_DanhGiaBacSi_MaLichHen UNIQUE (MaLichHen),
+    CONSTRAINT CK_DanhGiaBacSi_SoSao CHECK (SoSao BETWEEN 1 AND 5),
+    CONSTRAINT FK_DanhGiaBacSi_LichHen FOREIGN KEY (MaLichHen) REFERENCES LichHen(MaLichHen),
+    CONSTRAINT FK_DanhGiaBacSi_BacSi FOREIGN KEY (MaBacSi) REFERENCES BacSi(MaBacSi),
+    CONSTRAINT FK_DanhGiaBacSi_BenhNhan FOREIGN KEY (MaBenhNhan) REFERENCES BenhNhan(MaBenhNhan)
+);
+GO
+
+CREATE INDEX IX_DanhGiaBacSi_MaBacSi ON DanhGiaBacSi(MaBacSi);
+GO
+
+-- 16. LichSuLichHen
+CREATE TABLE LichSuLichHen (
+    MaNhatKy INT IDENTITY(1,1) NOT NULL,
+    MaLichHen INT NOT NULL,
+    HanhDong NVARCHAR(50) NOT NULL,
+    TrangThaiCu NVARCHAR(30) NULL,
+    TrangThaiMoi NVARCHAR(30) NOT NULL,
+    MoTa NVARCHAR(500) NULL,
+    NguoiThucHienId INT NULL,
+    TenNguoiThucHien NVARCHAR(150) NULL,
+    ThoiGian DATETIME2 NOT NULL CONSTRAINT DF_LichSuLichHen_ThoiGian DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT PK_LichSuLichHen PRIMARY KEY (MaNhatKy),
+    CONSTRAINT FK_LichSuLichHen_LichHen FOREIGN KEY (MaLichHen) REFERENCES LichHen(MaLichHen),
+    CONSTRAINT FK_LichSuLichHen_NguoiDung FOREIGN KEY (NguoiThucHienId) REFERENCES NguoiDung(MaNguoiDung)
+);
+GO
+
+CREATE INDEX IX_LichSuLichHen_MaLichHen ON LichSuLichHen(MaLichHen);
+GO
+
+-- 17. HoaDon
+CREATE TABLE HoaDon (
+    MaHoaDon INT IDENTITY(1,1) NOT NULL,
+    MaLichHen INT NOT NULL,
+    TongTien DECIMAL(18,2) NOT NULL,
+    TrangThai NVARCHAR(30) NOT NULL CONSTRAINT DF_HoaDon_TrangThai DEFAULT N'Unpaid',
+    YeuCauThanhToanOnline BIT NOT NULL CONSTRAINT DF_HoaDon_YeuCauOnline DEFAULT 0,
+    HanThanhToanOnline DATETIME2 NULL,
+    NgayTao DATETIME2 NOT NULL CONSTRAINT DF_HoaDon_NgayTao DEFAULT SYSUTCDATETIME(),
+    NgayCapNhat DATETIME2 NOT NULL CONSTRAINT DF_HoaDon_NgayCapNhat DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT PK_HoaDon PRIMARY KEY (MaHoaDon),
+    CONSTRAINT UX_HoaDon_MaLichHen UNIQUE (MaLichHen),
+    CONSTRAINT CK_HoaDon_TongTien CHECK (TongTien >= 0),
+    CONSTRAINT CK_HoaDon_TrangThai CHECK (TrangThai IN (N'Unpaid', N'Paid', N'Refunded', N'Cancelled')),
+    CONSTRAINT FK_HoaDon_LichHen FOREIGN KEY (MaLichHen) REFERENCES LichHen(MaLichHen)
+);
+GO
+
+-- 18. ThanhToan
+CREATE TABLE ThanhToan (
+    MaThanhToan INT IDENTITY(1,1) NOT NULL,
+    MaHoaDon INT NOT NULL,
+    SoTien DECIMAL(18,2) NOT NULL,
+    PhuongThuc NVARCHAR(30) NOT NULL,
+    MaGiaoDichNgoai NVARCHAR(100) NULL,
+    ThanhCong BIT NOT NULL CONSTRAINT DF_ThanhToan_ThanhCong DEFAULT 1,
+    ThoiGian DATETIME2 NOT NULL CONSTRAINT DF_ThanhToan_ThoiGian DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT PK_ThanhToan PRIMARY KEY (MaThanhToan),
+    CONSTRAINT CK_ThanhToan_SoTien CHECK (SoTien >= 0),
+    CONSTRAINT CK_ThanhToan_PhuongThuc CHECK (PhuongThuc IN (N'Cash', N'VNPay', N'VietQR')),
+    CONSTRAINT FK_ThanhToan_HoaDon FOREIGN KEY (MaHoaDon) REFERENCES HoaDon(MaHoaDon)
+);
+GO
+
+CREATE INDEX IX_ThanhToan_MaHoaDon ON ThanhToan(MaHoaDon);
+GO

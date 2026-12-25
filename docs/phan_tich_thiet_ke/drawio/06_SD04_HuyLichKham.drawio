@@ -1,0 +1,221 @@
+<mxfile host="app.diagrams.net" agent="ClinicBooking-UML-Exporter">
+  <diagram id="seq_sd04" name="06 - SD-04 HuyLichKham">
+    <mxGraphModel dx="1935" dy="1148" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1590" pageHeight="1115" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sd_frame" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=117;height=26;fillColor=#ffffff;strokeColor=#111827;strokeWidth=1.4;align=left;verticalAlign=top;spacingLeft=8;fontFamily=Arial;fontSize=11;fontColor=#111827;" value="&lt;b&gt;sd&lt;/b&gt; HuyLichKham" vertex="1">
+          <mxGeometry x="20" y="14" width="1510" height="1041" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" parent="1" style="endArrow=none;dashed=1;dashPattern=8 6;strokeColor=#111827;strokeWidth=1.1;html=1;" value="" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="210" y="128" as="sourcePoint" />
+            <mxPoint x="210" y="1043" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c40" parent="1" style="endArrow=none;dashed=1;dashPattern=8 6;strokeColor=#111827;strokeWidth=1.1;html=1;" value="" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="600" y="128" as="sourcePoint" />
+            <mxPoint x="600" y="1043" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c41" parent="1" style="endArrow=none;dashed=1;dashPattern=8 6;strokeColor=#111827;strokeWidth=1.1;html=1;" value="" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1080" y="128" as="sourcePoint" />
+            <mxPoint x="1080" y="1043" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c42" parent="1" style="endArrow=none;dashed=1;dashPattern=8 6;strokeColor=#111827;strokeWidth=1.1;html=1;" value="" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1420" y="128" as="sourcePoint" />
+            <mxPoint x="1420" y="1043" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="actor" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;whiteSpace=nowrap;fillColor=#ffffff;strokeColor=#111827;strokeWidth=1.25;fontFamily=Arial;fontSize=10.5;fontColor=#111827;" value=":NguoiDung {Patient | Doctor}" vertex="1">
+          <mxGeometry x="196" y="58" width="28" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="system" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#111827;strokeWidth=1.25;fontFamily=Arial;fontSize=10.5;fontColor=#111827;" value=":HeThongClinicBooking" vertex="1">
+          <mxGeometry x="505" y="92" width="190" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="csdl" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#ffffff;strokeColor=#111827;strokeWidth=1.25;fontFamily=Arial;fontSize=10.5;fontColor=#111827;" value=":CSDL" vertex="1">
+          <mxGeometry x="1025" y="82" width="110" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="ext" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#111827;strokeWidth=1.25;fontFamily=Arial;fontSize=10.5;fontColor=#111827;" value=":DichVuGuiEmail" vertex="1">
+          <mxGeometry x="1325" y="92" width="190" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=44;height=18;fillColor=#ffffff;strokeColor=#111827;strokeWidth=1.25;align=left;verticalAlign=top;spacingLeft=6;fontFamily=Arial;fontSize=9.8;fontColor=#111827;" value="&lt;b&gt;ref&lt;/b&gt;" vertex="1">
+          <mxGeometry x="140" y="152" width="500" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=63;height=20;fillColor=none;strokeColor=#111827;strokeWidth=1.15;align=left;verticalAlign=top;spacingLeft=6;fontFamily=Arial;fontSize=10;fontColor=#111827;" value="&lt;b&gt;break&lt;/b&gt;" vertex="1">
+          <mxGeometry x="140" y="304" width="486" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=63;height=20;fillColor=none;strokeColor=#111827;strokeWidth=1.15;align=left;verticalAlign=top;spacingLeft=6;fontFamily=Arial;fontSize=10;fontColor=#111827;" value="&lt;b&gt;break&lt;/b&gt;" vertex="1">
+          <mxGeometry x="140" y="384" width="486" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=63;height=20;fillColor=none;strokeColor=#111827;strokeWidth=1.15;align=left;verticalAlign=top;spacingLeft=6;fontFamily=Arial;fontSize=10;fontColor=#111827;" value="&lt;b&gt;break&lt;/b&gt;" vertex="1">
+          <mxGeometry x="140" y="464" width="486" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=85;height=20;fillColor=none;strokeColor=#111827;strokeWidth=1.15;align=left;verticalAlign=top;spacingLeft=6;fontFamily=Arial;fontSize=10;fontColor=#111827;" value="&lt;b&gt;critical&lt;/b&gt;" vertex="1">
+          <mxGeometry x="490" y="579" width="616" height="172" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=48;height=20;fillColor=none;strokeColor=#111827;strokeWidth=1.15;align=left;verticalAlign=top;spacingLeft=6;fontFamily=Arial;fontSize=10;fontColor=#111827;" value="&lt;b&gt;par&lt;/b&gt;" vertex="1">
+          <mxGeometry x="140" y="761" width="1320" height="264" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=48;height=20;fillColor=none;strokeColor=#111827;strokeWidth=1.15;align=left;verticalAlign=top;spacingLeft=6;fontFamily=Arial;fontSize=10;fontColor=#111827;" value="&lt;b&gt;opt&lt;/b&gt;" vertex="1">
+          <mxGeometry x="490" y="861" width="956" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="1" style="html=1;fillColor=#ffffff;strokeColor=#111827;strokeWidth=1.1;" value="" vertex="1">
+          <mxGeometry x="1075" y="256" width="10" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" parent="1" style="html=1;fillColor=#ffffff;strokeColor=#111827;strokeWidth=1.1;" value="" vertex="1">
+          <mxGeometry x="1075" y="621" width="10" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" parent="1" style="html=1;fillColor=#ffffff;strokeColor=#111827;strokeWidth=1.1;" value="" vertex="1">
+          <mxGeometry x="1075" y="695" width="10" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" parent="1" style="html=1;fillColor=#ffffff;strokeColor=#111827;strokeWidth=1.1;" value="" vertex="1">
+          <mxGeometry x="605" y="807" width="10" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" parent="1" style="html=1;fillColor=#ffffff;strokeColor=#111827;strokeWidth=1.1;" value="" vertex="1">
+          <mxGeometry x="1415" y="903" width="10" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" parent="1" style="html=1;fillColor=#ffffff;strokeColor=#111827;strokeWidth=1.1;" value="" vertex="1">
+          <mxGeometry x="205" y="220" width="10" height="795" as="geometry" />
+        </mxCell>
+        <mxCell id="c38" parent="1" style="html=1;fillColor=#ffffff;strokeColor=#111827;strokeWidth=1.1;" value="" vertex="1">
+          <mxGeometry x="595" y="220" width="10" height="795" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=10.5;fontColor=#111827;" value="&lt;b&gt;DangNhapJWT(vaiTro ∈ {Patient, Doctor})&lt;/b&gt;" vertex="1">
+          <mxGeometry x="188" y="166" width="444" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="1" style="endArrow=block;endFill=1;endSize=8;strokeColor=#111827;strokeWidth=1.15;rounded=0;html=1;fontFamily=Arial;fontSize=9.5;fontColor=#111827;labelBackgroundColor=#ffffff;verticalAlign=bottom;" value="huyLichKham(maLichHen, lyDoHuy)" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="215" y="230" as="sourcePoint" />
+            <mxPoint x="595" y="230" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c5" parent="1" style="endArrow=block;endFill=1;endSize=8;strokeColor=#111827;strokeWidth=1.15;rounded=0;html=1;fontFamily=Arial;fontSize=9.5;fontColor=#111827;labelBackgroundColor=#ffffff;verticalAlign=bottom;" value="LichHen.timLichHen(maLichHen)" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="605" y="264" as="sourcePoint" />
+            <mxPoint x="1075" y="264" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c6" parent="1" style="endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;strokeColor=#111827;strokeWidth=1.15;rounded=0;html=1;fontFamily=Arial;fontSize=9.5;fontColor=#111827;labelBackgroundColor=#ffffff;verticalAlign=bottom;" value="lh(maBN, maBS, maCa, trangThai, emailBN) = timLichHen" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="1075" y="290" as="sourcePoint" />
+            <mxPoint x="605" y="290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c9" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fillColor=#ffffff;strokeColor=none;fontFamily=Arial;fontSize=9.5;fontColor=#111827;spacingLeft=3;spacingRight=3;" value="[lh == null || saiQuyenSoHuu(vaiTro, maND, lh)]" vertex="1">
+          <mxGeometry x="224" y="306" width="263.8" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="1" style="endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;strokeColor=#111827;strokeWidth=1.15;rounded=0;html=1;fontFamily=Arial;fontSize=9.5;fontColor=#111827;labelBackgroundColor=#ffffff;verticalAlign=bottom;" value="huyLichKham : &quot;404 / 403_KHONG_CO_QUYEN&quot;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="595" y="354" as="sourcePoint" />
+            <mxPoint x="215" y="354" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c12" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fillColor=#ffffff;strokeColor=none;fontFamily=Arial;fontSize=9.5;fontColor=#111827;spacingLeft=3;spacingRight=3;" value="[lh.trangThai != Confirmed]" vertex="1">
+          <mxGeometry x="224" y="386" width="155.8" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="1" style="endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;strokeColor=#111827;strokeWidth=1.15;rounded=0;html=1;fontFamily=Arial;fontSize=9.5;fontColor=#111827;labelBackgroundColor=#ffffff;verticalAlign=bottom;" value="huyLichKham : &quot;400_TRANG_THAI_KHONG_HOP_LE&quot;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="595" y="434" as="sourcePoint" />
+            <mxPoint x="215" y="434" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c15" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fillColor=#ffffff;strokeColor=none;fontFamily=Arial;fontSize=9.5;fontColor=#111827;spacingLeft=3;spacingRight=3;" value="[vaiTro == Patient &amp;amp;&amp;amp; lh.ca.gioBatDau - now &amp;lt; 2h]" vertex="1">
+          <mxGeometry x="224" y="466" width="274.6" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" parent="1" style="endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;strokeColor=#111827;strokeWidth=1.15;rounded=0;html=1;fontFamily=Arial;fontSize=9.5;fontColor=#111827;labelBackgroundColor=#ffffff;verticalAlign=bottom;" value="huyLichKham : &quot;400_QUA_HAN_HUY_2_GIO&quot;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="595" y="514" as="sourcePoint" />
+            <mxPoint x="215" y="514" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c17" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fillColor=#ffffff;strokeColor=#111827;strokeWidth=0.8;fontFamily=Arial;fontSize=9.5;fontColor=#111827;spacingLeft=4;spacingRight=4;" value="{vaiTro == Doctor || lh.ca.gioBatDau - now &amp;gt;= 2h}" vertex="1">
+          <mxGeometry x="309.4" y="548" width="274.6" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" parent="1" style="endArrow=block;endFill=1;endSize=8;strokeColor=#111827;strokeWidth=1.15;rounded=0;html=1;fontFamily=Arial;fontSize=9.5;fontColor=#111827;labelBackgroundColor=#ffffff;verticalAlign=bottom;" value="LichHen.huyLich(nguoiHuy, lyDoHuy)" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="605" y="629" as="sourcePoint" />
+            <mxPoint x="1075" y="629" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c20" parent="1" style="endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;strokeColor=#111827;strokeWidth=1.15;rounded=0;html=1;fontFamily=Arial;fontSize=9.5;fontColor=#111827;labelBackgroundColor=#ffffff;verticalAlign=bottom;" value="lichDaHuy = huyLich : LichHen" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="1075" y="667" as="sourcePoint" />
+            <mxPoint x="605" y="667" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c22" parent="1" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#111827;strokeWidth=1.15;fontFamily=Arial;fontSize=9.8;fontColor=#111827;" value="Cancelled" vertex="1">
+          <mxGeometry x="1034" y="637" width="92" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" parent="1" style="endArrow=block;endFill=1;endSize=8;strokeColor=#111827;strokeWidth=1.15;rounded=0;html=1;fontFamily=Arial;fontSize=9.5;fontColor=#111827;labelBackgroundColor=#ffffff;verticalAlign=bottom;" value="CaLamViec.moLaiKhungGio(lh.maCa, conTrong=true)" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="605" y="703" as="sourcePoint" />
+            <mxPoint x="1075" y="703" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c24" parent="1" style="endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;strokeColor=#111827;strokeWidth=1.15;rounded=0;html=1;fontFamily=Arial;fontSize=9.5;fontColor=#111827;labelBackgroundColor=#ffffff;verticalAlign=bottom;" value="moLaiKhungGio : &quot;ok&quot;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="1075" y="729" as="sourcePoint" />
+            <mxPoint x="605" y="729" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c27" parent="1" style="endArrow=block;endFill=1;endSize=7;strokeColor=#111827;strokeWidth=1.15;rounded=0;html=1;" value="" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="645" y="797" />
+              <mxPoint x="645" y="811" />
+            </Array>
+            <mxPoint x="605" y="797" as="sourcePoint" />
+            <mxPoint x="615" y="811" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c28" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fillColor=#ffffff;strokeColor=none;fontFamily=Arial;fontSize=9.5;fontColor=#111827;spacingLeft=3;spacingRight=3;" value="phatCapNhatKhungGioCacPhien(maBS, ngay)" vertex="1">
+          <mxGeometry x="650" y="796" width="220.6" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" parent="1" style="endArrow=none;dashed=1;dashPattern=6 4;strokeColor=#111827;strokeWidth=1.05;rounded=0;" value="" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="140" y="833" as="sourcePoint" />
+            <mxPoint x="1460" y="833" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c32" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fillColor=#ffffff;strokeColor=none;fontFamily=Arial;fontSize=9.5;fontColor=#111827;spacingLeft=3;spacingRight=3;" value="[vaiTro == Doctor]" vertex="1">
+          <mxGeometry x="614" y="863" width="107.2" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" parent="1" style="endArrow=block;endFill=1;endSize=8;strokeColor=#111827;strokeWidth=1.15;rounded=0;html=1;fontFamily=Arial;fontSize=9.5;fontColor=#111827;labelBackgroundColor=#ffffff;verticalAlign=bottom;" value="guiEmailThongBaoHuyLich(emailBN, lichDaHuy)" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="605" y="911" as="sourcePoint" />
+            <mxPoint x="1415" y="911" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c35" parent="1" style="endArrow=none;dashed=1;dashPattern=6 4;strokeColor=#111827;strokeWidth=1.05;rounded=0;" value="" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="140" y="955" as="sourcePoint" />
+            <mxPoint x="1460" y="955" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c36" parent="1" style="endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;strokeColor=#111827;strokeWidth=1.15;rounded=0;html=1;fontFamily=Arial;fontSize=9.5;fontColor=#111827;labelBackgroundColor=#ffffff;verticalAlign=bottom;" value="huyLichKham : lichDaHuy" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-5" as="offset" />
+            <mxPoint x="595" y="1005" as="sourcePoint" />
+            <mxPoint x="215" y="1005" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

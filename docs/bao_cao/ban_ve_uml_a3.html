@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bộ Bản Vẽ Phân Tích Thiết Kế UML Khổ A3 – ClinicBooking</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <style>
+    @page {
+      size: A3 landscape;
+      margin: 8mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #cbd5e1;
+      color: #0f172a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Thanh công cụ hiển thị trên màn hình (ẩn khi in) */
+    .thanh-cong-cu {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid #0284c7;
+    }
+
+    .thanh-cong-cu .tieu-de {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .thanh-cong-cu .ghi-chu {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .nut-hanh-dong {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nut-in {
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nut-in:hover {
+      background: #0369a1;
+    }
+
+    /* Mỗi tờ giấy A3 ngang: 420mm x 297mm (vùng in trừ lề 8mm = 404mm x 281mm) */
+    .trang-a3 {
+      width: 404mm;
+      height: 281mm;
+      margin: 14px auto;
+      background: #ffffff;
+      border: 1.5px solid #334155;
+      padding: 6mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      break-after: page;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.25);
+      overflow: hidden;
+    }
+
+    .trang-a3:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* Đầu trang bản vẽ A3 */
+    .dau-trang {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 3mm;
+      margin-bottom: 3mm;
+      flex-shrink: 0;
+    }
+
+    .dau-trang h1 {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0c4a6e;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .dau-trang .phu-de {
+      font-size: 11px;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    .nhan-a3 {
+      border: 1.5px solid #0c4a6e;
+      background: #f0f9ff;
+      color: #0c4a6e;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* Thân trang bản vẽ A3 */
+    .than-trang {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      gap: 5mm;
+      overflow: hidden;
+    }
+
+    .than-trang.cot-don {
+      flex-direction: column;
+    }
+
+    .than-trang.hai-cot {
+      flex-direction: row;
+    }
+
+    .than-trang.ba-cot {
+      flex-direction: row;
+    }
+
+    .khung-so-do {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .khung-so-do.nho {
+      flex: 0.72;
+    }
+
+    .khung-so-do.lon {
+      flex: 1.45;
+    }
+
+    .tieu-de-khung {
+      background: #f1f5f9;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+      flex-shrink: 0;
+    }
+
+    .vung-mermaid {
+      flex: 1;
+      min-height: 0;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .vung-mermaid .mermaid {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vung-mermaid svg {
+      max-width: 100%;
+      max-height: 100%;
+      height: auto;
+    }
+
+    /* Bảng chú thích / phân loại */
+    .bang-thong-tin {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.5px;
+      line-height: 1.35;
+    }
+
+    .bang-thong-tin th,
+    .bang-thong-tin td {
+      border: 1px solid #cbd5e1;
+      padding: 4px 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .bang-thong-tin th {
+      background: #e0f2fe;
+      color: #0c4a6e;
+      font-weight: 700;
+    }
+
+    .khung-bang {
+      padding: 6px;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    /* Khung tên kỹ thuật chân trang A3 */
+    .khung-ten {
+      margin-top: 3mm;
+      border: 1.5px solid #0f172a;
+      display: grid;
+      grid-template-columns: 2.2fr 1.8fr 1.2fr 0.8fr;
+      font-size: 10.5px;
+      flex-shrink: 0;
+    }
+
+    .khung-ten > div {
+      padding: 3px 8px;
+      border-right: 1px solid #334155;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .khung-ten > div:last-child {
+      border-right: none;
+      text-align: center;
+      font-weight: 800;
+      color: #0c4a6e;
+      background: #f8fafc;
+    }
+
+    .khung-ten .nhan {
+      font-size: 9px;
+      text-transform: uppercase;
+      color: #64748b;
+      font-weight: 700;
+    }
+
+    .khung-ten .gia-tri {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* Định dạng riêng cho người que trong Use Case */
+    .nguoi-que {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.2;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0c4a6e;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .thanh-cong-cu {
+        display: none !important;
+      }
+      .trang-a3 {
+        margin: 0;
+        border: 1.5px solid #0f172a;
+        box-shadow: none;
+        width: 404mm;
+        height: 281mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="thanh-cong-cu">
+    <div>
+      <div class="tieu-de">BỘ BẢN VẼ PHÂN TÍCH THIẾT KẾ HỆ THỐNG CLINICBOOKING – KHỔ GIẤY A3 NGANG (10 TỜ)</div>
+      <div class="ghi-chu">Chuẩn UML 2.x (Use Case người que • Class &amp; Object Diagram • ERD Tiếng Việt • Activity Swimlanes • 8 Sequence Diagrams)</div>
+    </div>
+    <div class="nut-hanh-dong">
+      <button type="button" class="nut-in" onclick="window.print()">🖨️ In / Lưu PDF khổ A3 (Landscape)</button>
+    </div>
+  </div>
+
+  <!-- ================= TỜ A3 SỐ 01: USE CASE TỔNG QUÁT ================= -->
+  <section class="trang-a3">
+    <header class="dau-trang">
+      <div>
+        <h1>Tờ 01 – Sơ đồ Use Case Tổng quát Toàn hệ thống ClinicBooking</h1>
+        <div class="phu-de">Chuẩn UML 2.x: Actor dạng người que nằm ngoài System Boundary • Kế thừa Abstract Actor xử lý quan hệ Hoặc (Either/Or) • Đúng chiều «include» / «extend»</div>
+      </div>
+      <div class="nhan-a3">KHỔ A3 NGANG • BẢN VẼ 01/10</div>
+    </header>
+
+    <div class="than-trang hai-cot">
+      <div class="khung-so-do lon">
+        <div class="tieu-de-khung">Biểu đồ Use Case Tổng quát (System Boundary: ClinicBooking System)</div>
+        <div class="vung-mermaid">
+          <div class="mermaid">
+flowchart LR
+    subgraph LEFT_ACTORS ["Tác nhân con người (Human Actors)"]
+        direction TB
+        ABS_USER["<div class='nguoi-que'><svg width='28' height='42' viewBox='0 0 28 48'><circle cx='14' cy='8' r='6' fill='none' stroke='#0c4a6e' stroke-width='2'/><line x1='14' y1='14' x2='14' y2='30' stroke='#0c4a6e' stroke-width='2'/><line x1='4' y1='20' x2='24' y2='20' stroke='#0c4a6e' stroke-width='2'/><line x1='14' y1='30' x2='5' y2='44' stroke='#0c4a6e' stroke-width='2'/><line x1='14' y1='30' x2='23' y2='44' stroke='#0c4a6e' stroke-width='2'/></svg><span>{abstract} Người dùng</span></div>"]
+        BN["<div class='nguoi-que'><svg width='28' height='42' viewBox='0 0 28 48'><circle cx='14' cy='8' r='6' fill='none' stroke='#0c4a6e' stroke-width='2'/><line x1='14' y1='14' x2='14' y2='30' stroke='#0c4a6e' stroke-width='2'/><line x1='4' y1='20' x2='24' y2='20' stroke='#0c4a6e' stroke-width='2'/><line x1='14' y1='30' x2='5' y2='44' stroke='#0c4a6e' stroke-width='2'/><line x1='14' y1='30' x2='23' y2='44' stroke='#0c4a6e' stroke-width='2'/></svg><span>Bệnh nhân (Patient)</span></div>"]
+        ABS_STAFF["<div class='nguoi-que'><svg width='28' height='42' viewBox='0 0 28 48'><circle cx='14' cy='8' r='6' fill='none' stroke='#0c4a6e' stroke-width='2'/><line x1='14' y1='14' x2='14' y2='30' stroke='#0c4a6e' stroke-width='2'/><line x1='4' y1='20' x2='24' y2='20' stroke='#0c4a6e' stroke-width='2'/><line x1='14' y1='30' x2='5' y2='44' stroke='#0c4a6e' stroke-width='2'/><line x1='14' y1='30' x2='23' y2='44' stroke='#0c4a6e' stroke-width='2'/></svg><span>{abstract} Nhân viên phòng khám</span></div>"]
+        BS["<div class='nguoi-que'><svg width='28' height='42' viewBox='0 0 28 48'><circle cx='14' cy='8' r='6' fill='none' stroke='#0c4a6e' stroke-width='2'/><line x1='14' y1='14' x2='14' y2='30' stroke='#0c4a6e' stroke-width='2'/><line x1='4' y1='20' x2='24' y2='20' stroke='#0c4a6e' stroke-width='2'/><line x1='14' y1='30' x2='5' y2='44' stroke='#0c4a6e' stroke-width='2'/><line x1='14' y1='30' x2='23' y2='44' stroke='#0c4a6e' stroke-width='2'/></svg><span>Bác sĩ (Doctor)</span></div>"]
+        AD["<div class='nguoi-que'><svg width='28' height='42' viewBox='0 0 28 48'><circle cx='14' cy='8' r='6' fill='none' stroke='#0c4a6e' stroke-width='2'/><line x1='14' y1='14' x2='14' y2='30' stroke='#0c4a6e' stroke-width='2'/><line x1='4' y1='20' x2='24' y2='20' stroke='#0c4a6e' stroke-width='2'/><line x1='14' y1='30' x2='5' y2='44' stroke='#0c4a6e' stroke-width='2'/><line x1='14' y1='30' x2='23' y2='44' stroke='#0c4a6e' stroke-width='2'/></svg><span>Quản trị viên (Admin)</span></div>"]
+
+        BN -->|kế thừa| ABS_USER
+        ABS_STAFF -->|kế thừa| ABS_USER
+        BS -->|kế thừa| ABS_STAFF
+        AD -->|kế thừa| ABS_STAFF
+    end
+
+    subgraph SYSTEM ["System Boundary: ClinicBooking System"]
+        direction TB
+        UC_LOGIN(["Đăng nhập hệ thống (JWT)"])
+        UC_REG(["Đăng ký tài khoản bệnh nhân"])
+        UC_PROF(["Quản lý hồ sơ cá nhân"])
+        UC_SEARCH(["Tìm kiếm bác sĩ & Tra cứu ca 30 phút"])
+        UC_BOOK(["Đặt lịch khám trực tuyến"])
+        UC_HISTORY(["Xem lịch sử & Chi tiết bệnh án"])
+        UC_CANCEL(["Hủy lịch khám (>= 2h)"])
+        UC_QR(["Xem & Tải mã QR check-in"])
+        UC_CHAT(["Tư vấn sức khỏe (Chatbot / Hotline / Zalo)"])
+        UC_REASSIGN(["Dời lịch / Chuyển ca khám"])
+        UC_TODAY(["Quản lý lịch khám hôm nay & Tiếp đón"])
+        UC_RECORD(["Ghi bệnh án & Hẹn tái khám"])
+        UC_SCHED(["Quản lý bảng tuần ca làm việc 30 phút"])
+        UC_DOC_REC(["Quản lý & Xuất/In PDF bệnh án A4"])
+        UC_NOTIF(["Xem thông báo & Lịch sử in/xuất PDF"])
+        UC_SPEC(["Quản lý chuyên khoa"])
+        UC_DOC(["Quản lý hồ sơ bác sĩ"])
+        UC_USER(["Quản lý tài khoản người dùng"])
+        UC_STATS(["Xem Dashboard thống kê doanh thu"])
+
+        UC_CANCEL -.->|"<<extend>> [Confirmed & >= 2h]"| UC_HISTORY
+        UC_QR -.->|"<<extend>> [Chọn xem QR]"| UC_HISTORY
+        UC_BOOK -.->|"<<include>>"| UC_QR
+        UC_SCHED -.->|"<<extend>> [Hẹn tái khám]"| UC_RECORD
+    end
+
+    subgraph RIGHT_ACTORS ["Tác nhân hệ thống ngoài"]
+        direction TB
+        MAIL["«actor»<br/>E-Mail Server<br/>(SMTP MailKit)"]
+        MED_WEB["«actor»<br/>Medical Reference<br/>Portals"]
+    end
+
+    ABS_USER --- UC_LOGIN
+    BN --- UC_REG
+    BN --- UC_PROF
+    BN --- UC_SEARCH
+    BN --- UC_BOOK
+    BN --- UC_HISTORY
+    BN --- UC_CHAT
+    ABS_STAFF --- UC_REASSIGN
+    BS --- UC_TODAY
+    BS --- UC_RECORD
+    BS --- UC_SCHED
+    BS --- UC_DOC_REC
+    BS --- UC_NOTIF
+    AD --- UC_SPEC
+    AD --- UC_DOC
+    AD --- UC_USER
+    AD --- UC_STATS
+    UC_BOOK --- MAIL
+    UC_CHAT --- MED_WEB
+
+    classDef actor fill:transparent,stroke:none;
+    classDef extactor fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;
+    classDef uc fill:#ffffff,stroke:#334155,stroke-width:1.5px,color:#0f172a;
+    class ABS_USER,BN,ABS_STAFF,BS,AD actor;
+    class MAIL,MED_WEB extactor;
+    class UC_LOGIN,UC_REG,UC_PROF,UC_SEARCH,UC_BOOK,UC_HISTORY,UC_CANCEL,UC_QR,UC_CHAT,UC_REASSIGN,UC_TODAY,UC_RECORD,UC_SCHED,UC_DOC_REC,UC_NOTIF,UC_SPEC,UC_DOC,UC_USER,UC_STATS uc;
+          </div>
+        </div>
+      </div>
+
+      <div class="khung-so-do nho">
+        <div class="tieu-de-khung">Bảng Phân loại Tác nhân (Actors Classification – Slide 8)</div>
+        <div class="khung-bang">
+          <table class="bang-thong-tin">
+            <thead>
+              <tr>
+                <th>Tác nhân</th>
+                <th>Phân loại</th>
+                <th>Trách nhiệm chính</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>{abstract} Người dùng</strong></td>
+                <td>Human / Primary / Active</td>
+                <td>Tổng quát hóa cho Bệnh nhân, Bác sĩ, Quản trị viên cùng thực hiện Đăng nhập JWT.</td>
+              </tr>
+              <tr>
+                <td><strong>{abstract} Nhân viên phòng khám</strong></td>
+                <td>Human / Primary / Active</td>
+                <td>Tổng quát hóa cho Bác sĩ và Admin cùng thực hiện Dời lịch / Chuyển ca khám (tránh lỗi Either/Or).</td>
+              </tr>
+              <tr>
+                <td><strong>Bệnh nhân (Patient)</strong></td>
+                <td>Human / Primary / Active</td>
+                <td>Đăng ký, tìm bác sĩ, đặt lịch 30 phút, xem QR, hủy lịch (&ge; 2h), xem chi tiết bệnh án, dùng Chatbot sức khỏe &amp; Hotline/Zalo tại Trang chủ.</td>
+              </tr>
+              <tr>
+                <td><strong>Bác sĩ (Doctor)</strong></td>
+                <td>Human / Primary / Active</td>
+                <td>Lịch khám hôm nay, tiếp đón QR, ghi bệnh án &amp; hẹn tái khám, quản lý bảng tuần 30 phút, xem/in/xuất PDF bệnh án A4, thông báo.</td>
+              </tr>
+              <tr>
+                <td><strong>Quản trị viên (Admin)</strong></td>
+                <td>Human / Secondary / Active</td>
+                <td>Quản lý Chuyên khoa, Bác sĩ, Người dùng (khóa/mở), điều phối chuyển ca và xem Dashboard doanh thu.</td>
+              </tr>
+              <tr>
+                <td><strong>«actor» E-Mail Server</strong></td>
+                <td>Non-human / Secondary / Passive</td>
+                <td>Nhận yêu cầu nền từ <code>EmailBackgroundQueue</code> để gửi email xác nhận kèm ảnh QR PNG.</td>
+              </tr>
+              <tr>
+                <td><strong>«actor» Medical Reference Portals</strong></td>
+                <td>Non-human / Secondary / Passive</td>
+                <td>Cổng thông tin y khoa bệnh viện uy tín được <code>ChatController</code> tra cứu theo câu hỏi bệnh nhân.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <footer class="khung-ten">
+      <div><span class="nhan">Đề tài Đồ án 2</span><span class="gia-tri">Hệ thống Quản lý &amp; Đặt lịch Khám bệnh Trực tuyến (ClinicBooking)</span></div>
+      <div><span class="nhan">Tên bản vẽ</span><span class="gia-tri">Sơ đồ Use Case Tổng quát &amp; Phân loại Tác nhân</span></div>
+      <div><span class="nhan">Cơ sở dữ liệu / Công nghệ</span><span class="gia-tri">ASP.NET Core 9 • React 18 • SQL Server</span></div>
+      <div>A3 • 01/10</div>
+    </footer>
+  </section>
+
+  <!-- ================= TỜ A3 SỐ 02: USE CASE 3 PHÂN HỆ ================= -->
+  <section class="trang-a3">
+    <header class="dau-trang">
+      <div>
+        <h1>Tờ 02 – Sơ đồ Use Case Chi tiết Theo 3 Phân hệ (Bệnh nhân • Bác sĩ • Quản trị viên)</h1>
+        <div class="phu-de">Tách riêng ranh giới từng phân hệ với tác nhân người que chuẩn UML, rõ ràng Extension Points và điều kiện mở rộng</div>
+      </div>
+      <div class="nhan-a3">KHỔ A3 NGANG • BẢN VẼ 02/10</div>
+    </header>
+
+    <div class="than-trang ba-cot">
+      <div class="khung-so-do">
+        <div class="tieu-de-khung">1. Phân hệ Bệnh nhân (UC-01 → UC-08)</div>
+        <div class="vung-mermaid">
+          <div class="mermaid">
+flowchart LR
+    BN["<div class='nguoi-que'><svg width='26' height='40' viewBox='0 0 28 48'><circle cx='14' cy='8' r='6' fill='none' stroke='#0c4a6e' stroke-width='2'/><line x1='14' y1='14' x2='14' y2='30' stroke='#0c4a6e' stroke-width='2'/><line x1='4' y1='20' x2='24' y2='20' stroke='#0c4a6e' stroke-width='2'/><line x1='14' y1='30' x2='5' y2='44' stroke='#0c4a6e' stroke-width='2'/><line x1='14' y1='30' x2='23' y2='44' stroke='#0c4a6e' stroke-width='2'/></svg><span>Bệnh nhân</span></div>"]
+    subgraph SYS_BN ["Phân hệ Bệnh nhân"]
+        UC01(["UC-01: Đăng ký"])
+        UC02(["UC-02: Đăng nhập"])
+        UC03(["UC-03: Tìm bác sĩ & Ca trống"])
+        UC04(["UC-04: Đặt lịch khám"])
+        UC05(["UC-05: Xem & Tải QR"])
+        UC06(["UC-06: Hủy lịch >= 2h"])
+        UC07(["UC-07: Xem lịch sử & Bệnh án"])
+        UC08(["UC-08: Chatbot / Hotline / Zalo"])
+        UC04 -.->|"<<include>>"| UC05
+        UC06 -.->|"<<extend>>"| UC07
+        UC05 -.->|"<<extend>>"| UC07
+    end
+    BN --- UC01
+    BN --- UC02
+    BN --- UC03
+    BN --- UC04
+    BN --- UC07
+    BN --- UC08
+    classDef actor fill:transparent,stroke:none;
+    class BN actor;
+          </div>
+        </div>
+      </div>
+
+      <div class="khung-so-do">
+        <div class="tieu-de-khung">2. Phân hệ Bác sĩ (UC-09 → UC-14)</div>
+        <div class="vung-mermaid">
+          <div class="mermaid">
+flowchart LR
+    BS["<div class='nguoi-que'><svg width='26' height='40' viewBox='0 0 28 48'><circle cx='14' cy='8' r='6' fill='none' stroke='#0c4a6e' stroke-width='2'/><line x1='14' y1='14' x2='14' y2='30' stroke='#0c4a6e' stroke-width='2'/><line x1='4' y1='20' x2='24' y2='20' stroke='#0c4a6e' stroke-width='2'/><line x1='14' y1='30' x2='5' y2='44' stroke='#0c4a6e' stroke-width='2'/><line x1='14' y1='30' x2='23' y2='44' stroke='#0c4a6e' stroke-width='2'/></svg><span>Bác sĩ</span></div>"]
+    subgraph SYS_BS ["Phân hệ Bác sĩ"]
+        UC09(["UC-09: Lịch khám hôm nay & Tiếp đón"])
+        UC10(["UC-10: Ghi bệnh án & Hẹn tái khám"])
+        UC11(["UC-11: Bảng tuần ca 30p & Tìm nhanh"])
+        UC12(["UC-12: Dời lịch khám / tái khám"])
+        UC13(["UC-13: Xem, In & Xuất PDF bệnh án A4"])
+        UC14(["UC-14: Thông báo & Lịch sử in/xuất"])
+        UC11 -.->|"<<extend>> [Chọn tái khám]"| UC10
+        UC12 -.->|"<<extend>> [Confirmed]"| UC11
+    end
+    BS --- UC09
+    BS --- UC10
+    BS --- UC11
+    BS --- UC13
+    BS --- UC14
+    classDef actor fill:transparent,stroke:none;
+    class BS actor;
+          </div>
+        </div>
+      </div>
+
+      <div class="khung-so-do">
+        <div class="tieu-de-khung">3. Phân hệ Quản trị viên (UC-15 → UC-19)</div>
+        <div class="vung-mermaid">
+          <div class="mermaid">
+flowchart LR
+    AD["<div class='nguoi-que'><svg width='26' height='40' viewBox='0 0 28 48'><circle cx='14' cy='8' r='6' fill='none' stroke='#0c4a6e' stroke-width='2'/><line x1='14' y1='14' x2='14' y2='30' stroke='#0c4a6e' stroke-width='2'/><line x1='4' y1='20' x2='24' y2='20' stroke='#0c4a6e' stroke-width='2'/><line x1='14' y1='30' x2='5' y2='44' stroke='#0c4a6e' stroke-width='2'/><line x1='14' y1='30' x2='23' y2='44' stroke='#0c4a6e' stroke-width='2'/></svg><span>Quản trị viên</span></div>"]
+    subgraph SYS_AD ["Phân hệ Quản trị viên"]
+        UC15(["UC-15: Quản lý chuyên khoa"])
+        UC16(["UC-16: Quản lý hồ sơ bác sĩ"])
+        UC17(["UC-17: Quản lý tài khoản người dùng"])
+        UC18(["UC-18: Điều phối / Chuyển ca lịch hẹn"])
+        UC19(["UC-19: Xem Dashboard thống kê doanh thu"])
+    end
+    AD --- UC15
+    AD --- UC16
+    AD --- UC17
+    AD --- UC18
+    AD --- UC19
+    classDef actor fill:transparent,stroke:none;
+    class AD actor;
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="khung-ten">
+      <div><span class="nhan">Đề tài Đồ án 2</span><span class="gia-tri">Hệ thống Quản lý &amp; Đặt lịch Khám bệnh Trực tuyến (ClinicBooking)</span></div>
+      <div><span class="nhan">Tên bản vẽ</span><span class="gia-tri">Sơ đồ Use Case 3 Phân hệ Chi tiết</span></div>
+      <div><span class="nhan">Tiêu chuẩn</span><span class="gia-tri">UML 2.x • The Use Case Diagram</span></div>
+      <div>A3 • 02/10</div>
+    </footer>
+  </section>
+
+  <!-- ================= TỜ A3 SỐ 03: CLASS DIAGRAM (DOMAIN) & OBJECT DIAGRAM ================= -->
+  <section class="trang-a3">
+    <header class="dau-trang">
+      <div>
+        <h1>Tờ 03 – Sơ đồ Lớp Thực thể Miền Nghiệp vụ («persistent») &amp; Biểu đồ Đối tượng (Object Diagram)</h1>
+        <div class="phu-de">Chuẩn UML 2.x: Visibility, Derived Attributes (/age, /slotMinutes), {unique}/{readOnly}, Composition (*--), Shared Aggregation (o--) và Snapshot thực thể</div>
+      </div>
+      <div class="nhan-a3">KHỔ A3 NGANG • BẢN VẼ 03/10</div>
+    </header>
+
+    <div class="than-trang hai-cot">
+      <div class="khung-so-do lon">
+        <div class="tieu-de-khung">1. Domain Entity Class Diagram (Ánh xạ 7 bảng Tiếng Việt ClinicBookingDb)</div>
+        <div class="vung-mermaid">
+          <div class="mermaid">
+classDiagram
+    direction LR
+    class AppointmentStatus {
+        <<enumeration>>
+        Pending
+        Confirmed
+        CheckedIn
+        Completed
+        Cancelled
+        NoShow
+    }
+    class Role {
+        <<persistent>>
+        +roleId : int «key»
+        +roleName : String {unique}
+        +description : String[0..1]
+    }
+    class User {
+        <<persistent>>
+        +userId : int «key»
+        +fullName : String
+        +email : String {unique}
+        -passwordHash : String
+        +phoneNumber : String[0..1]
+        +dateOfBirth : DateOnly[0..1]
+        +/age : int
+        +isActive : bool = true
+    }
+    class Specialty {
+        <<persistent>>
+        +specialtyId : int «key»
+        +specialtyName : String {unique}
+        +isActive : bool = true
+    }
+    class Doctor {
+        <<persistent>>
+        +doctorId : int «key»
+        +title : String[0..1]
+        +clinicRoom : String[0..1]
+        +consultationFee : decimal
+        +experienceYears : int
+        +isActive : bool = true
+    }
+    class Schedule {
+        <<persistent>>
+        +scheduleId : int «key»
+        +workDate : DateOnly
+        +startTime : TimeOnly
+        +endTime : TimeOnly
+        +isAvailable : bool = true
+        +/slotMinutes : int = 30
+    }
+    class Appointment {
+        <<persistent>>
+        +appointmentId : int «key»
+        +appointmentCode : String {unique, readOnly}
+        +fee : decimal
+        +status : AppointmentStatus = Confirmed
+        +qrCode : String {unique, readOnly}
+        +symptom : String[0..1]
+        +checkedInAt : DateTime[0..1]
+    }
+    class MedicalRecord {
+        <<persistent>>
+        +medicalRecordId : int «key»
+        +diagnosis : String
+        +prescription : String[0..1]
+        +notes : String[0..1]
+        +followUpDate : DateOnly[0..1]
+    }
+
+    Role "1" <-- "0..*" User : +role
+    User "1" <-- "0..1" Doctor : +user
+    Specialty "1" o-- "0..*" Doctor : +doctors
+    Doctor "1" *-- "0..*" Schedule : +schedules
+    User "1" <-- "0..*" Appointment : +patient
+    Doctor "1" <-- "0..*" Appointment : +doctor
+    Schedule "1" <-- "0..*" Appointment : +schedule
+    Appointment "1" *-- "0..1" MedicalRecord : +medicalRecord
+    Appointment ..> AppointmentStatus : uses
+          </div>
+        </div>
+      </div>
+
+      <div class="khung-so-do nho">
+        <div class="tieu-de-khung">2. Object Diagram (Ảnh chụp nhanh Snapshot một ca khám)</div>
+        <div class="vung-mermaid">
+          <div class="mermaid">
+classDiagram
+    direction TB
+    class bn1_User["bn1 : User"] {
+        userId = 2
+        fullName = "Đoàn Quốc Tiến"
+        phoneNumber = "0783255954"
+        isActive = true
+    }
+    class ck1_Specialty["ck1 : Specialty"] {
+        specialtyId = 1
+        specialtyName = "Nội tổng quát"
+    }
+    class bs1_Doctor["bs1 : Doctor"] {
+        doctorId = 1
+        title = "ThS.BS"
+        clinicRoom = "P.101"
+        consultationFee = 200000
+    }
+    class ca1_Schedule["ca1 : Schedule"] {
+        scheduleId = 105
+        workDate = 2026-11-19
+        startTime = 08:00
+        endTime = 08:30
+        isAvailable = false
+    }
+    class lh1_Appointment["lh1 : Appointment"] {
+        appointmentId = 12
+        appointmentCode = "APT-20261119-001"
+        status = Completed
+        fee = 200000
+    }
+    class ba1_MedicalRecord["ba1 : MedicalRecord"] {
+        medicalRecordId = 5
+        diagnosis = "Viêm dạ dày nhẹ"
+        followUpDate = 2026-11-20
+    }
+
+    ck1_Specialty -- bs1_Doctor : link
+    bs1_Doctor -- ca1_Schedule : link
+    bn1_User -- lh1_Appointment : +patient
+    bs1_Doctor -- lh1_Appointment : +doctor
+    ca1_Schedule -- lh1_Appointment : +schedule
+    lh1_Appointment -- ba1_MedicalRecord : +medicalRecord
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="khung-ten">
+      <div><span class="nhan">Đề tài Đồ án 2</span><span class="gia-tri">Hệ thống Quản lý &amp; Đặt lịch Khám bệnh Trực tuyến (ClinicBooking)</span></div>
+      <div><span class="nhan">Tên bản vẽ</span><span class="gia-tri">Domain Class Diagram &amp; Object Diagram Snapshot</span></div>
+      <div><span class="nhan">Tiêu chuẩn</span><span class="gia-tri">UML 2.x • Structural Modeling</span></div>
+      <div>A3 • 03/10</div>
+    </footer>
+  </section>
+
+  <!-- ================= TỜ A3 SỐ 04: CLASS DIAGRAM KIẾN TRÚC 3 TẦNG ================= -->
+  <section class="trang-a3">
+    <header class="dau-trang">
+      <div>
+        <h1>Tờ 04 – Sơ đồ Lớp Thiết kế Kiến trúc Phân tầng 3-Tier (ASP.NET Core 9)</h1>
+        <div class="phu-de">Controller (HTTP/API) → Service Interface &amp; Implementation → Repository Interface &amp; Implementation → ClinicDbContext (EF Core)</div>
+      </div>
+      <div class="nhan-a3">KHỔ A3 NGANG • BẢN VẼ 04/10</div>
+    </header>
+
+    <div class="than-trang ba-cot">
+      <div class="khung-so-do">
+        <div class="tieu-de-khung">1. Phân hệ Lịch hẹn &amp; Hàng đợi Email</div>
+        <div class="vung-mermaid">
+          <div class="mermaid">
+classDiagram
+    direction TB
+    class AppointmentsController {
+        - _dich_vu_lich_hen : IAppointmentService
+        + dat_lich_async(in req) : Task~IActionResult~
+        + huy_lich_async(in id, in req) : Task~IActionResult~
+        + check_in_qr_async(in req) : Task~IActionResult~
+        + chuyen_ca_async(in id, in req) : Task~IActionResult~
+    }
+    class IAppointmentService { <<interface>> }
+    class AppointmentService {
+        - _kho_lich_hen : IAppointmentRepository
+        - _kho_khung_gio : IScheduleRepository
+        - _hang_doi_email : IEmailBackgroundQueue
+    }
+    class IAppointmentRepository { <<interface>> }
+    class AppointmentRepository {
+        - _ngu_canh : ClinicDbContext
+    }
+    class QrHelper {
+        + sinh_ma_qr_ngau_nhien()$ : String
+        + sinh_anh_qr_png(in nd : String)$ : byte[*]
+    }
+    class IEmailBackgroundQueue { <<interface>> }
+
+    AppointmentsController ..> IAppointmentService
+    IAppointmentService <|.. AppointmentService
+    AppointmentService ..> IAppointmentRepository
+    AppointmentService ..> IEmailBackgroundQueue
+    AppointmentService ..> QrHelper
+    IAppointmentRepository <|.. AppointmentRepository
+          </div>
+        </div>
+      </div>
+
+      <div class="khung-so-do">
+        <div class="tieu-de-khung">2. Phân hệ Bác sĩ, Chuyên khoa, Ca 30 phút &amp; Bệnh án</div>
+        <div class="vung-mermaid">
+          <div class="mermaid">
+classDiagram
+    direction TB
+    class DoctorsController {
+        + tim_kiem_async(in bo_loc) : Task~IActionResult~
+        + tao_moi_async(in req) : Task~IActionResult~
+    }
+    class SchedulesController {
+        + lay_theo_bac_si_async(in id, in date) : Task~IActionResult~
+        + tao_hang_loat_async(in req) : Task~IActionResult~
+    }
+    class MedicalRecordsController {
+        + tao_benh_an_async(in req) : Task~IActionResult~
+        + lay_cua_toi_async() : Task~IActionResult~
+        + lay_cua_bac_si_async() : Task~IActionResult~
+    }
+    class DoctorService {
+        - _kho_bac_si : IDoctorRepository
+        - _kho_chuyen_khoa : ISpecialtyRepository
+    }
+    class ScheduleService {
+        - _kho_khung_gio : IScheduleRepository
+        - tao_khung_gio_mac_dinh_cho_ngay_async()
+    }
+    class MedicalRecordService {
+        - _kho_benh_an : IMedicalRecordRepository
+        - _kho_lich_hen : IAppointmentRepository
+        - _kho_khung_gio : IScheduleRepository
+    }
+
+    DoctorsController ..> DoctorService
+    SchedulesController ..> ScheduleService
+    MedicalRecordsController ..> MedicalRecordService
+          </div>
+        </div>
+      </div>
+
+      <div class="khung-so-do">
+        <div class="tieu-de-khung">3. Phân hệ Xác thực, Quản trị, Dashboard &amp; Chatbot Y khoa</div>
+        <div class="vung-mermaid">
+          <div class="mermaid">
+classDiagram
+    direction TB
+    class AuthController {
+        + dang_ky_async(in req) : Task~IActionResult~
+        + dang_nhap_async(in req) : Task~IActionResult~
+    }
+    class UsersController {
+        + lay_ho_so_ca_nhan_async() : Task~IActionResult~
+        + cap_nhat_trang_thai_async(in id, in req) : Task~IActionResult~
+    }
+    class DashboardController {
+        + lay_thong_ke_async() : Task~IActionResult~
+    }
+    class ChatController {
+        - _http_client$ : HttpClient
+        + chat_suc_khoe_async(in req) : Task~IActionResult~
+        - tra_cuu_cac_benh_vien_uy_tin_async()$
+    }
+    class AuthService {
+        - _kho_nguoi_dung : IUserRepository
+        - _ho_tro_jwt : JwtHelper
+    }
+    class DashboardService {
+        - _ngu_canh : ClinicDbContext
+    }
+    class JwtHelper {
+        + tao_token_jwt(in u : User) : (String, DateTime)
+    }
+
+    AuthController ..> AuthService
+    UsersController ..> AuthService
+    AuthService ..> JwtHelper
+    DashboardController ..> DashboardService
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="khung-ten">
+      <div><span class="nhan">Đề tài Đồ án 2</span><span class="gia-tri">Hệ thống Quản lý &amp; Đặt lịch Khám bệnh Trực tuyến (ClinicBooking)</span></div>
+      <div><span class="nhan">Tên bản vẽ</span><span class="gia-tri">Sơ đồ Lớp Thiết kế Kiến trúc Phân tầng (3-Tier)</span></div>
+      <div><span class="nhan">Tiêu chuẩn</span><span class="gia-tri">UML 2.x • Structural Modeling</span></div>
+      <div>A3 • 04/10</div>
+    </footer>
+  </section>
+
+  <!-- ================= TỜ A3 SỐ 05: SƠ ĐỒ ERD TIẾNG VIỆT ================= -->
+  <section class="trang-a3">
+    <header class="dau-trang">
+      <div>
+        <h1>Tờ 05 – Sơ đồ ERD Cơ sở dữ liệu ClinicBookingDb (7 Bảng Tiếng Việt)</h1>
+        <div class="phu-de">Thiết kế quan hệ chuẩn hóa trên SQL Server với đầy đủ Khóa chính (PK), Khóa ngoại (FK), Filtered Unique Index chống đặt trùng và Check Constraints</div>
+      </div>
+      <div class="nhan-a3">KHỔ A3 NGANG • BẢN VẼ 05/10</div>
+    </header>
+
+    <div class="than-trang hai-cot">
+      <div class="khung-so-do lon">
+        <div class="tieu-de-khung">Biểu đồ Thực thể – Liên kết (ERD – SQL Server ClinicBookingDb)</div>
+        <div class="vung-mermaid">
+          <div class="mermaid">
+erDiagram
+    VaiTro ||--o{ NguoiDung : "phan_quyen"
+    NguoiDung ||--o| BacSi : "ho_so_chuyen_mon"
+    ChuyenKhoa ||--o{ BacSi : "thuoc_chuyen_khoa"
+    BacSi ||--o{ CaLamViec : "co_khung_gio"
+    NguoiDung ||--o{ LichHen : "benh_nhan_dat"
+    CaLamViec ||--o{ LichHen : "gan_khung_gio"
+    BacSi ||--o{ LichHen : "bac_si_kham"
+    LichHen ||--o| HoSoBenhAn : "co_ket_qua_kham"
+
+    VaiTro {
+        int MaVaiTro PK
+        nvarchar TenVaiTro UK
+        nvarchar MoTa
+    }
+    NguoiDung {
+        int MaNguoiDung PK
+        int MaVaiTro FK
+        nvarchar HoTen
+        nvarchar Email UK
+        nvarchar MatKhauBam
+        nvarchar SoDienThoai
+        nvarchar GioiTinh
+        date NgaySinh
+        bit DangHoatDong
+    }
+    ChuyenKhoa {
+        int MaChuyenKhoa PK
+        nvarchar TenChuyenKhoa UK
+        nvarchar MoTa
+        bit DangHoatDong
+    }
+    BacSi {
+        int MaBacSi PK
+        int MaNguoiDung FK,UK
+        int MaChuyenKhoa FK
+        nvarchar HocViChucDanh
+        nvarchar PhongKham
+        decimal PhiKham
+        int SoNamKinhNghiem
+        bit DangHoatDong
+    }
+    CaLamViec {
+        int MaCaLamViec PK
+        int MaBacSi FK
+        date NgayLamViec
+        time GioBatDau
+        time GioKetThuc
+        bit ConTrong
+    }
+    LichHen {
+        int MaLichHen PK
+        nvarchar MaDatLich UK
+        int MaBenhNhan FK
+        int MaCaLamViec FK
+        int MaBacSi FK
+        decimal PhiKham
+        nvarchar TrangThai
+        nvarchar MaQR UK
+        nvarchar TrieuChung
+    }
+    HoSoBenhAn {
+        int MaHoSoBenhAn PK
+        int MaLichHen FK,UK
+        nvarchar ChanDoan
+        nvarchar DonThuoc
+        nvarchar GhiChu
+        date NgayTaiKham
+    }
+          </div>
+        </div>
+      </div>
+
+      <div class="khung-so-do nho">
+        <div class="tieu-de-khung">Bảng Ràng buộc Toàn vẹn &amp; Chỉ mục Duy nhất</div>
+        <div class="khung-bang">
+          <table class="bang-thong-tin">
+            <thead>
+              <tr>
+                <th>Tên ràng buộc / Index</th>
+                <th>Bảng</th>
+                <th>Ý nghĩa nghiệp vụ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>UX_VaiTro_TenVaiTro</code></td>
+                <td>VaiTro</td>
+                <td>Không trùng tên vai trò (<code>Patient</code>, <code>Doctor</code>, <code>Admin</code>).</td>
+              </tr>
+              <tr>
+                <td><code>UX_NguoiDung_Email</code></td>
+                <td>NguoiDung</td>
+                <td>Mỗi địa chỉ Email duy nhất cho 1 tài khoản.</td>
+              </tr>
+              <tr>
+                <td><code>UX_ChuyenKhoa_TenChuyenKhoa</code></td>
+                <td>ChuyenKhoa</td>
+                <td>Tránh trùng lặp tên chuyên khoa.</td>
+              </tr>
+              <tr>
+                <td><code>UX_BacSi_MaNguoiDung</code></td>
+                <td>BacSi</td>
+                <td>Đảm bảo quan hệ 1 – 0..1 giữa Người dùng và Bác sĩ.</td>
+              </tr>
+              <tr>
+                <td><code>UX_CaLamViec_BacSi_Ngay_GioBatDau</code></td>
+                <td>CaLamViec</td>
+                <td>Ngăn trùng giờ bắt đầu trong cùng ngày của 1 bác sĩ.</td>
+              </tr>
+              <tr>
+                <td><code>CK_CaLamViec_GioHopLe</code></td>
+                <td>CaLamViec</td>
+                <td>Ràng buộc <code>GioKetThuc &gt; GioBatDau</code>.</td>
+              </tr>
+              <tr>
+                <td><code>UX_LichHen_MaDatLich</code> / <code>MaQR</code></td>
+                <td>LichHen</td>
+                <td>Đảm bảo mã lịch <code>APT-YYYYMMDD-XXX</code> và mã QR duy nhất.</td>
+              </tr>
+              <tr>
+                <td><code>UX_LichHen_MaCaLamViec_HoatDong</code></td>
+                <td>LichHen</td>
+                <td>Filtered Unique Index (<code>WHERE TrangThai &lt;&gt; 'Cancelled'</code>) chống đặt trùng đồng thời ở tầng CSDL.</td>
+              </tr>
+              <tr>
+                <td><code>UX_HoSoBenhAn_MaLichHen</code></td>
+                <td>HoSoBenhAn</td>
+                <td>Quan hệ 1 – 0..1: mỗi ca khám chỉ lập tối đa 1 bệnh án.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <footer class="khung-ten">
+      <div><span class="nhan">Đề tài Đồ án 2</span><span class="gia-tri">Hệ thống Quản lý &amp; Đặt lịch Khám bệnh Trực tuyến (ClinicBooking)</span></div>
+      <div><span class="nhan">Tên bản vẽ</span><span class="gia-tri">Sơ đồ ERD Cơ sở dữ liệu ClinicBookingDb</span></div>
+      <div><span class="nhan">Hệ quản trị CSDL</span><span class="gia-tri">Microsoft SQL Server • EF Core 9</span></div>
+      <div>A3 • 05/10</div>
+    </footer>
+  </section>
+
+  <!-- ================= TỜ A3 SỐ 06: ACTIVITY DIAGRAM 3 SWIMLANES ================= -->
+  <section class="trang-a3">
+    <header class="dau-trang">
+      <div>
+        <h1>Tờ 06 – Biểu đồ Hoạt động (Activity Diagram – 3 Swimlanes)</h1>
+        <div class="phu-de">Luồng nghiệp vụ khép kín từ Đặt lịch 30 phút → Tiếp đón QR → Khám bệnh &amp; Ghi bệnh án → Đặt tái khám tự động → Xuất/In PDF A4</div>
+      </div>
+      <div class="nhan-a3">KHỔ A3 NGANG • BẢN VẼ 06/10</div>
+    </header>
+
+    <div class="than-trang cot-don">
+      <div class="khung-so-do">
+        <div class="tieu-de-khung">Quy trình Khám chữa bệnh Trực tuyến (Bệnh nhân • Hệ thống ClinicBooking • Bác sĩ)</div>
+        <div class="vung-mermaid">
+          <div class="mermaid">
+flowchart LR
+    subgraph BN ["Làn 1: Bệnh nhân (Patient)"]
+        A1(["Bắt đầu"]) --> A2["Đăng nhập & Chọn bác sĩ"]
+        A2 --> A3["Chọn khung 30 phút trống"]
+        A3 --> A4["Xác nhận đặt lịch"]
+        A5["Nhận Email & Lưu mã QR"] --> A6["Đến phòng khám đúng hẹn"]
+        A7["Xem chi tiết bệnh án (/benh-nhan/benh-an)"] --> A8(["Kết thúc"])
+    end
+
+    subgraph SYS ["Làn 2: Hệ thống ClinicBooking"]
+        S1["Mở Transaction kiểm tra CaLamViec.ConTrong"]
+        S2{"Khung giờ hợp lệ?"}
+        S3["ROLLBACK & Báo 409 Conflict"]
+        S4["Tạo LichHen (Confirmed), khóa ConTrong = false, đẩy EmailQueue"]
+        S5{"Đúng ngày hôm nay & Confirmed?"}
+        S6["Từ chối & Báo lỗi"]
+        S7["Cập nhật LichHen = CheckedIn"]
+        S8["Lưu HoSoBenhAn & chuyển sang Đã khám (Completed)"]
+        S9["Tự động tạo LichHen tái khám & khóa ô trống tái khám"]
+        S10["Xuất bản In / PDF A4 & ghi nhận Thông báo bác sĩ"]
+    end
+
+    subgraph BS ["Làn 3: Bác sĩ (Doctor)"]
+        B1["Mở Lịch khám hôm nay (/bac-si)"]
+        B2["Quét QR hoặc bấm Xác nhận Đã khám"]
+        B3["Khám bệnh & Nhập Chẩn đoán, Đơn thuốc, Lời dặn"]
+        B4{"Hẹn tái khám?"}
+        B5["Mở bảng tuần 30p chọn ô trống (+ Trống)"]
+        B6["Xem / In / Xuất PDF tại /bac-si/benh-an"]
+    end
+
+    A4 --> S1 --> S2
+    S2 -- "Không" --> S3 --> A3
+    S2 -- "Có" --> S4 --> A5
+    A6 --> B1 --> B2 --> S5
+    S5 -- "Không" --> S6 --> B2
+    S5 -- "Có" --> S7 --> B3 --> B4
+    B4 -- "Có" --> B5 --> S9 --> S8
+    B4 -- "Không" --> S8
+    S8 --> B6 --> S10 --> A7
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="khung-ten">
+      <div><span class="nhan">Đề tài Đồ án 2</span><span class="gia-tri">Hệ thống Quản lý &amp; Đặt lịch Khám bệnh Trực tuyến (ClinicBooking)</span></div>
+      <div><span class="nhan">Tên bản vẽ</span><span class="gia-tri">Biểu đồ Hoạt động Quy trình Khám bệnh (3 Swimlanes)</span></div>
+      <div><span class="nhan">Tiêu chuẩn</span><span class="gia-tri">UML 2.x • Activity Diagram</span></div>
+      <div>A3 • 06/10</div>
+    </footer>
+  </section>
+
+  <!-- ================= TỜ A3 SỐ 07: SEQUENCE 01 & 02 ================= -->
+  <section class="trang-a3">
+    <header class="dau-trang">
+      <div>
+        <h1>Tờ 07 – Biểu đồ Tuần tự: Đăng nhập JWT &amp; Đặt lịch Khám bệnh Chống đặt trùng</h1>
+        <div class="phu-de">Chuẩn UML 2.x: Lifeline roleName:Class • Execution Bars • break • alt [guard]/[else] • critical (Atomic Transaction) • par &amp; Async Signal</div>
+      </div>
+      <div class="nhan-a3">KHỔ A3 NGANG • BẢN VẼ 07/10</div>
+    </header>
+
+    <div class="than-trang hai-cot">
+      <div class="khung-so-do">
+        <div class="tieu-de-khung">sd DangNhapJWT (Xác thực &amp; Cấp phát JWT)</div>
+        <div class="vung-mermaid">
+          <div class="mermaid">
+sequenceDiagram
+    autonumber
+    actor nd as nd : NguoiDung
+    participant fe as :DangNhapPage
+    participant ctl as :AuthController
+    participant svc as :AuthService
+    participant db as :ClinicBookingDb
+    participant jwt as :JwtHelper
+
+    nd->>+fe: nhapThongTin(id, pw)
+    fe->>+ctl: POST /api/auth/login
+    ctl->>+svc: dang_nhap_async(req)
+    svc->>+db: SELECT NguoiDung JOIN VaiTro LEFT JOIN BacSi
+    db-->>-svc: nguoi_dung : User
+
+    break [nguoi_dung == null]
+        svc-->>ctl: throw 401 Unauthorized
+        ctl-->>fe: HTTP 401
+        fe-->>nd: hienThiLoi("Sai tài khoản/mật khẩu")
+    end
+
+    alt [!BCrypt.Verify(pw, hash)]
+        svc-->>ctl: throw 401 Unauthorized
+        ctl-->>fe: HTTP 401
+        fe-->>nd: hienThiLoi("Sai tài khoản/mật khẩu")
+    else [!nguoi_dung.IsActive]
+        svc-->>ctl: throw 403 Forbidden
+        ctl-->>fe: HTTP 403
+        fe-->>nd: hienThiLoi("Tài khoản đã bị khóa")
+    else [else]
+        Note over svc: {nguoi_dung.IsActive == true}
+        svc->>+jwt: tao_token_jwt(nguoi_dung)
+        jwt-->>-svc: (token, exp)
+        svc-->>-ctl: AuthResponse
+        ctl-->>-fe: HTTP 200 OK
+        fe-->>-nd: dieuHuongTheoVaiTro(role)
+    end
+          </div>
+        </div>
+      </div>
+
+      <div class="khung-so-do">
+        <div class="tieu-de-khung">sd DatLichKham (Chống đặt trùng &amp; Gửi Email nền)</div>
+        <div class="vung-mermaid">
+          <div class="mermaid">
+sequenceDiagram
+    autonumber
+    actor bn as bn : Patient
+    participant fe as :DatLichPage
+    participant ctl as :AppointmentsController
+    participant svc as :AppointmentService
+    participant db as :ClinicBookingDb
+    participant q as :EmailQueue
+    participant mail as :EMailServer
+
+    Note over bn,ctl: ref [DangNhapJWT]
+    bn->>+fe: datLich(scheduleId, symptom)
+    fe->>+ctl: POST /api/appointments
+    ctl->>+svc: dat_lich_kham_async(patientId, req)
+
+    critical [Atomic Transaction - Concurrency Control]
+        svc->>+db: BEGIN TX & SELECT CaLamViec
+        db-->>-svc: khung_gio : Schedule
+        alt [!khung_gio.ConTrong || gio <= now]
+            svc->>db: ROLLBACK TX
+            svc-->>ctl: throw 409 Conflict
+            ctl-->>fe: HTTP 409
+            fe-->>bn: baoLoi("Khung giờ đã có người đặt")
+        else [else]
+            Note over svc: {ConTrong == true && gio > now}<br/>Sinh MaDatLich & MaQR
+            svc->>+db: INSERT LichHen & UPDATE ConTrong=0
+            alt [Vi phạm UX_LichHen_MaCaLamViec_HoatDong]
+                db-->>svc: DbUpdateException
+                svc->>db: ROLLBACK TX
+                svc-->>ctl: throw 409 Conflict
+            else [else]
+                db-->>-svc: OK & COMMIT TX
+            end
+        end
+    end
+
+    par [Phản hồi API tức thì]
+        svc-)q: day_vao_hang_doi_async(email)
+        svc-->>-ctl: AppointmentDto
+        ctl-->>-fe: HTTP 201 Created
+        fe-->>-bn: hienThiMaQR(dto)
+    and [Gửi Email xác nhận nền]
+        q-)mail: guiEmailKemAnhQR(email)
+        mail-)bn: nhanEmailXacNhan()
+    end
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="khung-ten">
+      <div><span class="nhan">Đề tài Đồ án 2</span><span class="gia-tri">Hệ thống Quản lý &amp; Đặt lịch Khám bệnh Trực tuyến (ClinicBooking)</span></div>
+      <div><span class="nhan">Tên bản vẽ</span><span class="gia-tri">Sequence Diagrams: sd DangNhapJWT &amp; sd DatLichKham</span></div>
+      <div><span class="nhan">Tiêu chuẩn</span><span class="gia-tri">UML 2.x • Interaction Diagrams</span></div>
+      <div>A3 • 07/10</div>
+    </footer>
+  </section>
+
+  <!-- ================= TỜ A3 SỐ 08: SEQUENCE 03 & 04 ================= -->
+  <section class="trang-a3">
+    <header class="dau-trang">
+      <div>
+        <h1>Tờ 08 – Biểu đồ Tuần tự: Tiếp đón Check-in QR &amp; Ghi Bệnh án Kèm Tái khám Tự động</h1>
+        <div class="phu-de">Chuẩn UML 2.x: State Invariants ({WorkDate == today}, {Status == CheckedIn}) • Combined Fragments (break, opt, alt, critical)</div>
+      </div>
+      <div class="nhan-a3">KHỔ A3 NGANG • BẢN VẼ 08/10</div>
+    </header>
+
+    <div class="than-trang hai-cot">
+      <div class="khung-so-do">
+        <div class="tieu-de-khung">sd CheckInTiepDon (Quét QR / Xác nhận tiếp đón)</div>
+        <div class="vung-mermaid">
+          <div class="mermaid">
+sequenceDiagram
+    autonumber
+    actor bs as bs : Doctor
+    participant fe as :LichKhamBacSiPage
+    participant ctl as :AppointmentsController
+    participant svc as :AppointmentService
+    participant db as :ClinicBookingDb
+
+    Note over bs,ctl: ref [DangNhapJWT] (Doctor)
+    bs->>+fe: quetQRHoacXacNhan(code)
+    fe->>+ctl: POST /api/appointments/checkin-qr
+    ctl->>+svc: check_in_qr_async(userId, role, req)
+    svc->>+db: SELECT LichHen JOIN CaLamViec WHERE MaQR=@c OR MaDatLich=@c
+    db-->>-svc: lich_hen : Appointment
+
+    break [lich_hen == null]
+        svc-->>ctl: throw 404 Not Found
+        ctl-->>fe: HTTP 404
+        fe-->>bs: baoLoi("Không tìm thấy lịch hẹn")
+    end
+
+    break [lich_hen.Doctor.UserId != userId]
+        svc-->>ctl: throw 403 Forbidden
+        ctl-->>fe: HTTP 403
+        fe-->>bs: baoLoi("Không thuộc ca khám của bạn")
+    end
+
+    alt [NgayLamViec != today || TrangThai != Confirmed]
+        svc-->>ctl: throw 400 Bad Request
+        ctl-->>fe: HTTP 400
+        fe-->>bs: canhBao("Sai ngày khám hoặc trạng thái")
+    else [else]
+        Note over svc: {NgayLamViec == today && TrangThai == Confirmed}
+        svc->>+db: UPDATE LichHen SET TrangThai='CheckedIn', ThoiGianCheckIn=@now
+        db-->>-svc: OK
+        svc-->>-ctl: AppointmentDto
+        ctl-->>-fe: HTTP 200 OK
+        fe-->>-bs: batNutGhiBenhAn(dto)
+    end
+          </div>
+        </div>
+      </div>
+
+      <div class="khung-so-do">
+        <div class="tieu-de-khung">sd GhiBenhAnVaTaiKham (Lưu Bệnh án &amp; Đặt tái khám)</div>
+        <div class="vung-mermaid">
+          <div class="mermaid">
+sequenceDiagram
+    autonumber
+    actor bs as bs : Doctor
+    participant fe as :LichKhamBacSiPage
+    participant ctl as :MedicalRecordsController
+    participant svc as :MedicalRecordService
+    participant db as :ClinicBookingDb
+    actor bn as bn : Patient
+
+    opt [Chọn khung tái khám]
+        Note over bs,fe: ref [ChonKhungTaiKham] (/bac-si/ca-lam-viec)
+    end
+
+    bs->>+fe: luuBenhAn(diagnosis, prescription, followUpScheduleId)
+    fe->>+ctl: POST /api/medical-records
+    ctl->>+svc: tao_benh_an_async(userId, req)
+    svc->>+db: SELECT LichHen & HoSoBenhAn
+    db-->>-svc: lich_hen, benh_an_cu
+
+    alt [benh_an_cu != null || lich_hen.Status != CheckedIn]
+        svc-->>ctl: throw 409 / 400
+        ctl-->>fe: HTTP 409 / 400
+        fe-->>bs: baoLoi("Đã có bệnh án hoặc chưa check-in")
+    else [else]
+        Note over svc: {lich_hen.Status == CheckedIn}
+        critical [Lưu bệnh án & tạo lịch tái khám]
+            opt [req.FollowUpScheduleId != null]
+                svc->>+db: SELECT CaLamViec WHERE MaCaLamViec=@fid
+                db-->>-svc: ca_tai_kham
+                Note over svc: INSERT LichHen tái khám (Confirmed)<br/>UPDATE ca_tai_kham.ConTrong = 0
+            end
+            svc->>+db: INSERT HoSoBenhAn & UPDATE LichHen='Completed'
+            db-->>-svc: OK
+        end
+        svc-->>-ctl: MedicalRecordDto
+        ctl-->>-fe: HTTP 201 Created
+        fe-->>-bs: thongBao("Đã lưu bệnh án – Đã khám")
+
+        opt [Bệnh nhân xem chi tiết]
+            bn->>+fe: moTrangBenhAn() -> GET /api/medical-records/my
+            fe-->>-bn: hienThiModalChiTietBenhAn()
+        end
+    end
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="khung-ten">
+      <div><span class="nhan">Đề tài Đồ án 2</span><span class="gia-tri">Hệ thống Quản lý &amp; Đặt lịch Khám bệnh Trực tuyến (ClinicBooking)</span></div>
+      <div><span class="nhan">Tên bản vẽ</span><span class="gia-tri">Sequence Diagrams: sd CheckInTiepDon &amp; sd GhiBenhAnVaTaiKham</span></div>
+      <div><span class="nhan">Tiêu chuẩn</span><span class="gia-tri">UML 2.x • Interaction Diagrams</span></div>
+      <div>A3 • 08/10</div>
+    </footer>
+  </section>
+
+  <!-- ================= TỜ A3 SỐ 09: SEQUENCE 05 & 06 ================= -->
+  <section class="trang-a3">
+    <header class="dau-trang">
+      <div>
+        <h1>Tờ 09 – Biểu đồ Tuần tự: Hủy Lịch Khám (&ge; 2 giờ) &amp; Quản lý Ca Làm Việc 30 Phút</h1>
+        <div class="phu-de">Chuẩn UML 2.x: Time Constraint ({gio_kham - now >= 2h}) • Auto-Seed 15 khung 30 phút • Operator loop &amp; break</div>
+      </div>
+      <div class="nhan-a3">KHỔ A3 NGANG • BẢN VẼ 09/10</div>
+    </header>
+
+    <div class="than-trang hai-cot">
+      <div class="khung-so-do">
+        <div class="tieu-de-khung">sd HuyLichKham (Ràng buộc thời gian &ge; 2h)</div>
+        <div class="vung-mermaid">
+          <div class="mermaid">
+sequenceDiagram
+    autonumber
+    actor bn as bn : Patient
+    participant fe as :LichSuDatKhamPage
+    participant ctl as :AppointmentsController
+    participant svc as :AppointmentService
+    participant db as :ClinicBookingDb
+
+    Note over bn,ctl: ref [DangNhapJWT]
+    bn->>+fe: huyLich(id, cancelReason)
+    fe->>+ctl: PUT /api/appointments/{id}/cancel
+    ctl->>+svc: huy_lich_hen_async(id, userId, role, req)
+    svc->>+db: SELECT LichHen JOIN CaLamViec WHERE MaLichHen=@id
+    db-->>-svc: lich_hen : Appointment
+
+    break [lich_hen == null || (role != Admin && PatientId != userId)]
+        svc-->>ctl: throw 404 / 403
+        ctl-->>fe: HTTP 404 / 403
+        fe-->>bn: baoLoi("Không tìm thấy hoặc không có quyền")
+    end
+
+    alt [lich_hen.Status != Confirmed]
+        svc-->>ctl: throw 400 Bad Request
+        ctl-->>fe: HTTP 400
+        fe-->>bn: baoLoi("Không thể hủy trạng thái này")
+    else [role != Admin && (gio_kham - now < 2h)]
+        Note over svc: Vi phạm Time Constraint {gio_kham - now >= 2h}
+        svc-->>ctl: throw 400 Bad Request
+        ctl-->>fe: HTTP 400
+        fe-->>bn: canhBao("Quá hạn hủy trực tuyến (< 2h)")
+    else [else]
+        Note over svc: {Status == Confirmed && gio_kham - now >= 2h}
+        svc->>+db: UPDATE LichHen='Cancelled' & UPDATE CaLamViec ConTrong=1
+        db-->>-svc: OK
+        svc-->>-ctl: AppointmentDto
+        ctl-->>-fe: HTTP 200 OK
+        fe-->>-bn: capNhatTrangThaiDaHuy()
+    end
+          </div>
+        </div>
+      </div>
+
+      <div class="khung-so-do">
+        <div class="tieu-de-khung">sd QuanLyCaLamViec30Phut (Auto-Seed &amp; Bulk Creation)</div>
+        <div class="vung-mermaid">
+          <div class="mermaid">
+sequenceDiagram
+    autonumber
+    actor bs as bs : Doctor
+    participant fe as :QuanLyCaLamViecPage
+    participant ctl as :SchedulesController
+    participant svc as :ScheduleService
+    participant db as :ClinicBookingDb
+
+    bs->>+fe: xemBangTuan(doctorId, ngay_lam)
+    fe->>+ctl: GET /api/schedules/doctor/{id}?date=...
+    ctl->>+svc: lay_theo_bac_si_async(id, ngay_lam)
+    svc->>+db: SELECT * FROM CaLamViec WHERE MaBacSi=@id AND NgayLamViec=@d
+    db-->>-svc: ds_ca
+
+    opt [ngay_lam >= today && ds_ca.Count == 0]
+        Note over svc: Tự động khởi tạo 15 khung 30 phút:<br/>Sáng 08:00-11:30, Chiều 13:00-17:00
+        svc->>+db: INSERT INTO CaLamViec (15 slots, ConTrong=1)
+        db-->>-svc: OK
+    end
+
+    svc-->>-ctl: ScheduleDto[*]
+    ctl-->>-fe: HTTP 200 OK
+    fe-->>-bs: hienThiBangLuoiTuan30Phut()
+
+    opt [Tạo bổ sung hàng loạt - Bulk]
+        bs->>+fe: POST /api/schedules/bulk(workDate, start, end)
+        fe->>+ctl: tao_hang_loat_async(req)
+        ctl->>+svc: tao_hang_loat_async(...)
+        break [workDate < today || end <= start]
+            svc-->>ctl: throw 400 Bad Request
+        end
+        loop [gio + 30p <= end]
+            svc->>db: kiem_tra_trung_gio & thêm slot hợp lệ
+        end
+        svc-->>-ctl: HTTP 201 Created
+        ctl-->>-fe: capNhatBangTuan()
+        fe-->>-bs: hienThiThongBao()
+    end
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="khung-ten">
+      <div><span class="nhan">Đề tài Đồ án 2</span><span class="gia-tri">Hệ thống Quản lý &amp; Đặt lịch Khám bệnh Trực tuyến (ClinicBooking)</span></div>
+      <div><span class="nhan">Tên bản vẽ</span><span class="gia-tri">Sequence Diagrams: sd HuyLichKham &amp; sd QuanLyCaLamViec30Phut</span></div>
+      <div><span class="nhan">Tiêu chuẩn</span><span class="gia-tri">UML 2.x • Interaction Diagrams</span></div>
+      <div>A3 • 09/10</div>
+    </footer>
+  </section>
+
+  <!-- ================= TỜ A3 SỐ 10: SEQUENCE 07 & 08 ================= -->
+  <section class="trang-a3">
+    <header class="dau-trang">
+      <div>
+        <h1>Tờ 10 – Biểu đồ Tuần tự: Dời Lịch / Chuyển Ca Khám &amp; Chatbot Tư Vấn Sức Khỏe</h1>
+        <div class="phu-de">Chuẩn UML 2.x: Hoán đổi khung giờ nguyên tử (critical) cho Doctor/Admin • Tra cứu song song y khoa bệnh viện (par) cho Bệnh nhân tại Trang chủ</div>
+      </div>
+      <div class="nhan-a3">KHỔ A3 NGANG • BẢN VẼ 10/10</div>
+    </header>
+
+    <div class="than-trang hai-cot">
+      <div class="khung-so-do">
+        <div class="tieu-de-khung">sd DoiLichChuyenCa (Doctor &amp; Admin Reassignment)</div>
+        <div class="vung-mermaid">
+          <div class="mermaid">
+sequenceDiagram
+    autonumber
+    actor nv as nv : NhanVienPhongKham
+    participant fe as :QuanLyCaLamViecPage
+    participant ctl as :AppointmentsController
+    participant svc as :AppointmentService
+    participant db as :ClinicBookingDb
+
+    Note over nv,ctl: [Authorize(Roles = "Doctor,Admin")]
+    nv->>+fe: chonOTrongMoiDeDoiLich(id, newScheduleId)
+    fe->>+ctl: PUT /api/appointments/{id}/reassign
+    ctl->>+svc: chuyen_ca_lich_hen_async(id, req)
+    svc->>+db: SELECT LichHen & CaLamViec mới
+    db-->>-svc: lich_hen, ca_moi
+
+    break [lich_hen == null || lich_hen.Status != Confirmed]
+        svc-->>ctl: throw 404 / 400
+        ctl-->>fe: HTTP 404 / 400
+        fe-->>nv: baoLoi("Không thể dời lịch này")
+    end
+
+    alt [ca_moi == null || !ca_moi.ConTrong]
+        svc-->>ctl: throw 409 Conflict
+        ctl-->>fe: HTTP 409
+        fe-->>nv: baoLoi("Khung giờ đích không còn trống")
+    else [else]
+        Note over svc: {Status == Confirmed && ca_moi.ConTrong == true}
+        critical [Giao dịch hoán đổi khung giờ nguyên tử]
+            svc->>+db: BEGIN TX<br/>UPDATE ca_cu.ConTrong = 1<br/>UPDATE ca_moi.ConTrong = 0<br/>UPDATE LichHen (MaCaLamViec, MaBacSi, PhiKham)<br/>COMMIT TX
+            db-->>-svc: OK
+        end
+        svc-->>-ctl: AppointmentDto
+        ctl-->>-fe: HTTP 200 OK
+        fe-->>-nv: capNhatBangTuan30Phut(dto)
+    end
+          </div>
+        </div>
+      </div>
+
+      <div class="khung-so-do">
+        <div class="tieu-de-khung">sd ChatbotTuVanSucKhoe (Tra cứu Y khoa Trực tuyến)</div>
+        <div class="vung-mermaid">
+          <div class="mermaid">
+sequenceDiagram
+    autonumber
+    actor bn as bn : Patient
+    participant fe as :HealthChat
+    participant ctl as :ChatController
+    participant web as :MedicalReferencePortals
+    participant ai as :AnthropicAPI
+
+    Note over bn,fe: State Invariant: {pathname == "/" && role == Patient}
+    bn->>+fe: nhapTrieuChungVaGui(messages)
+    fe->>+ctl: POST /api/chat(YeuCauChatDto)
+
+    break [messages == null || messages.Count == 0]
+        ctl-->>fe: HTTP 400 Bad Request
+    end
+
+    alt [la_cau_chao_ngan(cau_hoi) == true]
+        ctl-->>fe: HTTP 200 OK (loiChao)
+        fe-->>bn: hienThiLoiChao()
+    else [else]
+        ctl->>+web: timKiemBaiVietBenhVienUyTin(truy_van)
+        web-->>-ctl: ds_bai_viet
+
+        par [Tải song song bài viết chuyên môn]
+            ctl->>+web: taiNoiDung(bai_1.Url)
+            web-->>-ctl: doan_chuyen_mon_1
+        and [Bài viết 2]
+            ctl->>+web: taiNoiDung(bai_2.Url)
+            web-->>-ctl: doan_chuyen_mon_2
+        end
+
+        alt [ANTHROPIC_API_KEY hop_le]
+            ctl->>+ai: POST /v1/messages(context, messages)
+            ai-->>-ctl: reply_ai
+        else [else]
+            Note over ctl: Tổng hợp nội dung đúng triệu chứng,<br/>cảnh báo 115 nếu nguy hiểm,<br/>gợi ý chuyên khoa (không hiện nguồn)
+        end
+
+        ctl-->>-fe: HTTP 200 OK ({ reply })
+        fe-->>-bn: hienThiCauTraLoiDinhDang(reply)
+    end
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="khung-ten">
+      <div><span class="nhan">Đề tài Đồ án 2</span><span class="gia-tri">Hệ thống Quản lý &amp; Đặt lịch Khám bệnh Trực tuyến (ClinicBooking)</span></div>
+      <div><span class="nhan">Tên bản vẽ</span><span class="gia-tri">Sequence Diagrams: sd DoiLichChuyenCa &amp; sd ChatbotTuVanSucKhoe</span></div>
+      <div><span class="nhan">Tiêu chuẩn</span><span class="gia-tri">UML 2.x • Interaction Diagrams</span></div>
+      <div>A3 • 10/10</div>
+    </footer>
+  </section>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'loose',
+      theme: 'default',
+      flowchart: {
+        useMaxWidth: true,
+        htmlLabels: true,
+        curve: 'basis',
+        nodeSpacing: 26,
+        rankSpacing: 38
+      },
+      sequence: {
+        useMaxWidth: true,
+        diagramMarginX: 12,
+        diagramMarginY: 10,
+        actorMargin: 36,
+        messageMargin: 28,
+        mirrorActors: false
+      },
+      class: {
+        useMaxWidth: true
+      },
+      er: {
+        useMaxWidth: true
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      await mermaid.run({ querySelector: '.mermaid' });
+      // Tự động co giãn vừa khít khung A3 cho từng sơ đồ sau khi render
+      document.querySelectorAll('.vung-mermaid svg').forEach((svg) => {
+        svg.removeAttribute('height');
+        svg.style.maxWidth = '100%';
+        svg.style.maxHeight = '100%';
+        svg.style.width = 'auto';
+        svg.style.height = 'auto';
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 4
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.cs]
+# ===== Quy ước đặt tên: tiếng Việt không dấu, snake_case =====
+dotnet_naming_style.snake_case_style.capitalization = all_lower
+dotnet_naming_style.snake_case_style.word_separator = _
+
+dotnet_naming_style.truong_rieng_style.capitalization = all_lower
+dotnet_naming_style.truong_rieng_style.word_separator = _
+dotnet_naming_style.truong_rieng_style.required_prefix = _
+
+# Hàm, biến cục bộ, tham số
+dotnet_naming_symbols.ham_bien.applicable_kinds = method, local_function, local, parameter
+dotnet_naming_rule.ham_bien_snake_case.symbols = ham_bien
+dotnet_naming_rule.ham_bien_snake_case.style = snake_case_style
+dotnet_naming_rule.ham_bien_snake_case.severity = warning
+
+# Field private
+dotnet_naming_symbols.truong_rieng.applicable_kinds = field
+dotnet_naming_symbols.truong_rieng.applicable_accessibilities = private
+dotnet_naming_rule.truong_rieng_rule.symbols = truong_rieng
+dotnet_naming_rule.truong_rieng_rule.style = truong_rieng_style
+dotnet_naming_rule.truong_rieng_rule.severity = warning

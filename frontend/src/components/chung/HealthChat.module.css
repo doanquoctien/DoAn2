@@ -1,0 +1,651 @@
+.floating_group {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn_wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.tooltip {
+  position: absolute;
+  right: 66px;
+  white-space: nowrap;
+  background: #0c4a6e;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.btn_wrapper:hover .tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.circle_btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50% !important;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.circle_btn:hover {
+  transform: scale(1.07);
+}
+
+.phone_btn {
+  background: #16a34a;
+  box-shadow: 0 6px 20px rgba(22, 163, 74, 0.38);
+}
+
+.zalo_btn {
+  background: #0068ff;
+  box-shadow: 0 6px 20px rgba(0, 104, 255, 0.38);
+}
+
+.toggle {
+  background: linear-gradient(135deg, #0284c7 0%, #10b981 100%);
+  font-size: 24px;
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.35);
+}
+
+.circle_btn:focus-visible,
+.input_row button:focus-visible,
+.chips button:focus-visible {
+  outline: 3px solid #5eead4;
+  outline-offset: 2px;
+}
+
+.phone_card {
+  position: fixed;
+  right: 88px;
+  bottom: 145px;
+  z-index: 50;
+  width: 270px;
+  background: #fff;
+  border: 1px solid #bae6fd;
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(2, 132, 199, 0.18);
+  padding: 14px 16px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.phone_card_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.phone_card_header strong {
+  font-size: 14px;
+  color: #0f172a;
+}
+
+.phone_close {
+  border: 0;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.phone_number {
+  font-size: 18px;
+  font-weight: 800;
+  color: #16a34a;
+  margin: 4px 0;
+}
+
+.phone_desc {
+  font-size: 12px;
+  color: #475569;
+  margin-bottom: 10px;
+}
+
+.phone_actions {
+  display: flex;
+  gap: 8px;
+}
+
+.call_now_link {
+  flex: 1;
+  text-align: center;
+  background: #10b981;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 10px;
+  border-radius: 9999px;
+  text-decoration: none;
+}
+
+.call_now_link:hover {
+  background: #059669;
+}
+
+.panel {
+  position: fixed;
+  right: 88px;
+  bottom: 20px;
+  z-index: 50;
+  width: min(400px, calc(100vw - 110px));
+  height: min(580px, 78vh);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 22px;
+  border: 1px solid #bae6fd;
+  box-shadow: 0 14px 40px rgba(2, 132, 199, 0.18);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@media (max-width: 767px) {
+  .floating_group {
+    right: 14px;
+    bottom: 76px;
+    gap: 10px;
+  }
+  .circle_btn {
+    width: 48px;
+    height: 48px;
+  }
+  .tooltip {
+    display: none;
+  }
+  .panel {
+    right: 14px;
+    bottom: 136px;
+    width: calc(100vw - 28px);
+    height: min(460px, 60vh);
+  }
+  .phone_card {
+    right: 72px;
+    bottom: 134px;
+    width: min(260px, calc(100vw - 88px));
+  }
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 55%, #10b981 100%);
+  color: #fff;
+}
+
+.header_top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.role_badge {
+  font-size: 10px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.header span {
+  font-size: 11px;
+  opacity: 0.9;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #f6faf9;
+}
+
+.bot_wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+}
+
+.user_wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  width: 100%;
+}
+
+.bot,
+.user {
+  max-width: 88%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  line-height: 1.52;
+  white-space: pre-wrap;
+}
+
+.bot {
+  align-self: flex-start;
+  background: #fff;
+  border: 1px solid #d5e7e4;
+  color: #12302d;
+  box-shadow: 0 2px 6px rgba(15, 118, 110, 0.04);
+}
+
+.user {
+  align-self: flex-end;
+  background: #0284c7;
+  color: #fff;
+}
+
+/* CARD BÁC SĨ GỌN NHẸ (KHÔNG GÂY RỐI MẮT) */
+.compact_doctor_group {
+  width: 88%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.compact_group_bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 2px;
+}
+
+.compact_group_label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #0f766e;
+}
+
+.compact_filter_chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #f0f9ff;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.compact_filter_chip:hover {
+  background: #e0f2fe;
+}
+
+.compact_doctor_card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.compact_doctor_card:hover {
+  border-color: #7dd3fc;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.08);
+}
+
+.compact_doc_main {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+
+.compact_avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50% !important;
+  object-fit: cover;
+  object-position: top;
+  border: 1.5px solid #38bdf8;
+  flex-shrink: 0;
+  background: #e2e8f0;
+}
+
+.compact_info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.compact_name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.compact_meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.inline_icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.compact_fee {
+  color: #059669;
+  font-weight: 700;
+}
+
+.compact_actions {
+  display: flex;
+  gap: 6px;
+  padding-top: 5px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.compact_btn_search,
+.compact_btn_book {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.compact_btn_search {
+  background: #f8fafc;
+  color: #0369a1;
+  border: 1px solid #cbd5e1;
+}
+
+.compact_btn_search:hover {
+  background: #e0f2fe;
+  border-color: #7dd3fc;
+}
+
+.compact_btn_book {
+  background: #0284c7;
+  color: #ffffff;
+  border: 1px solid #0284c7;
+}
+
+.compact_btn_book:hover {
+  background: #0369a1;
+}
+
+/* PHIẾU ĐỀ XUẤT ĐẶT LỊCH NHANH & THẺ ĐÃ ĐẶT THÀNH CÔNG */
+.booking_card {
+  width: 88%;
+  background: #ffffff;
+  border: 1px solid #99f6e4;
+  border-radius: 12px;
+  padding: 10px 12px;
+  box-shadow: 0 3px 10px rgba(15, 118, 110, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.booking_card_head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #0f766e;
+  padding-bottom: 5px;
+  border-bottom: 1px dashed #cbd5e1;
+}
+
+.booking_rows {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  color: #1e293b;
+}
+
+.booking_row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.booking_row_muted {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: #64748b;
+  padding-top: 2px;
+}
+
+.booking_actions {
+  display: flex;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.btn_confirm_booking {
+  flex: 1.4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn_confirm_booking:hover {
+  background: #115e59;
+}
+
+.btn_confirm_booking:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn_change_slot {
+  flex: 1;
+  padding: 7px 8px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn_change_slot:hover {
+  background: #f1f5f9;
+}
+
+.booked_card {
+  width: 88%;
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.booked_head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #065f46;
+}
+
+.booked_body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+  color: #1e293b;
+}
+
+.btn_view_history {
+  margin-top: 2px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: #059669;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn_view_history:hover {
+  background: #047857;
+}
+
+.chips {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chips button {
+  text-align: left;
+  padding: 8px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  border: 1px solid #99d5cd;
+  border-radius: 10px;
+  background: #fff;
+  color: #0f766e;
+}
+
+.chips button:hover {
+  background: #f0fdfa;
+}
+
+.quick_booking_chip_wrap {
+  display: flex;
+  justify-content: flex-start;
+  padding-top: 2px;
+}
+
+.quick_booking_chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid #0f766e;
+  background: #f0fdfa;
+  color: #0f766e;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 6px rgba(15, 118, 110, 0.1);
+}
+
+.quick_booking_chip:hover {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.input_row {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border-top: 1px solid #d5e7e4;
+  background: #fff;
+}
+
+.input_row input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #c3dcd8;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.input_row input:focus {
+  outline: none;
+  border-color: #0f766e;
+}
+
+.input_row button {
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: #0f766e;
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.input_row button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: clinicbooking
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: Database__Provider
+        value: PostgreSql
+      - key: Database__AutoCreateSchema
+        value: "true"
+      - key: Database__AutoSeed
+        value: "true"
+      - key: DATABASE_URL
+        sync: false
+      - key: Jwt__Key
+        generateValue: true
+      - key: Gemini__ApiKey
+        sync: false

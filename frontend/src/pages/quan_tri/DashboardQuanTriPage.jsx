@@ -206,7 +206,7 @@ export default function DashboardQuanTriPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-extrabold text-sky-950">Thống kê & Báo cáo quản trị (UC-15b)</h1>
+        <h1 className="text-2xl font-extrabold text-sky-950">Thống kê & Báo cáo quản trị</h1>
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"

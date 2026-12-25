@@ -235,7 +235,7 @@ export default function HoSoCaNhanPage() {
           </div>
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">
-              Tiền sử bệnh / Dị ứng (UC-02)
+              Tiền sử bệnh / Dị ứng
             </label>
             <textarea
               rows={2}

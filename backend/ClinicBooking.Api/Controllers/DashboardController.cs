@@ -71,6 +71,6 @@ public class DashboardController : ControllerBase
             remindersSent = kq.SoNhacLich,
             followUpRemindersSent = kq.SoNhacTaiKham,
             closedExpired = kq.SoDongExpired
-        }, "Đã chạy xong 1 chu kỳ Bộ định thời Hệ thống (UC-16)."));
+        }, "Đã chạy xong 1 chu kỳ Bộ định thời hệ thống."));
     }
 }

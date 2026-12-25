@@ -105,7 +105,7 @@ export default function TiepDonQrPage() {
         <div>
           <h1 className="text-2xl font-extrabold text-sky-950 flex items-center gap-2">
             <QrCode className="w-6 h-6 text-sky-600" />
-            Tiếp đón & Quét QR Check-in (UC-09)
+            Tiếp đón & Quét QR Check-in
           </h1>
           <p className="text-sm text-slate-600 mt-0.5">
             Ngày làm việc: <strong>{dinh_dang_ngay(hom_nay)}</strong> — Lễ tân xác thực QR và cấp STT

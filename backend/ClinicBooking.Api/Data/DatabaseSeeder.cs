@@ -32,7 +32,7 @@ public static class DatabaseSeeder
                 new SystemConfig { ConfigKey = "BR07_HAN_CHECKIN_NOSHOW", ConfigValue = "30", Description = "Số phút quá giờ bắt đầu ca chưa check-in thì đánh dấu NoShow" },
                 new SystemConfig { ConfigKey = "BR08_HAN_HOAN_TAC_CHECKIN", ConfigValue = "5", Description = "Thời hạn Lễ tân được hoàn tác tiếp đón (phút)" },
                 new SystemConfig { ConfigKey = "BR09_MOC_NHAC_LICH", ConfigValue = "24,2", Description = "Các mốc gửi email nhắc lịch trước giờ khám (giờ)" },
-                new SystemConfig { ConfigKey = "BR10_CHU_KY", ConfigValue = "5", Description = "Chu kỳ chạy Bộ định thời Hệ thống UC-16 (phút)" }
+                new SystemConfig { ConfigKey = "BR10_CHU_KY", ConfigValue = "5", Description = "Chu kỳ chạy Bộ định thời hệ thống (phút)" }
             );
             await ngu_canh.SaveChangesAsync();
         }

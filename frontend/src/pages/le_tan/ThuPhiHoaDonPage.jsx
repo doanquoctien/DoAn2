@@ -105,7 +105,7 @@ export default function ThuPhiHoaDonPage() {
         <div>
           <h1 className="text-2xl font-extrabold text-sky-950 flex items-center gap-2">
             <Receipt className="w-6 h-6 text-sky-600" />
-            Thu phí tại quầy & Hóa đơn (UC-10)
+            Thu phí tại quầy & Hóa đơn
           </h1>
           <p className="text-sm text-slate-600 mt-0.5">
             Quản lý hóa đơn khám bệnh, thu tiền mặt / VNPay / VietQR và xuất hóa đơn PDF

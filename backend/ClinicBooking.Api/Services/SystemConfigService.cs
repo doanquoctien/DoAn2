@@ -20,7 +20,7 @@ public class SystemConfigService : ISystemConfigService
         ("BR07_HAN_CHECKIN_NOSHOW", "30", "Số phút quá giờ bắt đầu ca chưa check-in thì đánh dấu NoShow"),
         ("BR08_HAN_HOAN_TAC_CHECKIN", "5", "Thời hạn Lễ tân được hoàn tác tiếp đón (phút)"),
         ("BR09_MOC_NHAC_LICH", "24,2", "Các mốc gửi email nhắc lịch trước giờ khám (giờ)"),
-        ("BR10_CHU_KY", "5", "Chu kỳ chạy Bộ định thời Hệ thống UC-16 (phút)")
+        ("BR10_CHU_KY", "5", "Chu kỳ chạy Bộ định thời hệ thống (phút)")
     ];
 
     private readonly ClinicDbContext _ngu_canh;

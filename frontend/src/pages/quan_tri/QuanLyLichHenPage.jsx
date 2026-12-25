@@ -362,13 +362,13 @@ export default function QuanLyLichHenPage() {
                 Điều phối chuyển ca lịch hẹn
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
-                Chỉ điều phối sang bác sĩ cùng chuyên khoa <strong>{lh_dieu_phoi.specialtyName}</strong> (UC-15a)
+                Chỉ điều phối sang bác sĩ cùng chuyên khoa <strong>{lh_dieu_phoi.specialtyName}</strong>
               </p>
             </div>
 
             {lh_dieu_phoi.hasRescheduleProposal && (
               <div className="bg-amber-100/70 border border-amber-300 rounded-xl p-2.5 text-xs text-amber-900">
-                <strong>Đề xuất từ Bác sĩ (UC-07b):</strong> {lh_dieu_phoi.proposalReason || 'Cần đổi bác sĩ cùng khoa'}
+                <strong>Đề xuất từ Bác sĩ:</strong> {lh_dieu_phoi.proposalReason || 'Cần đổi bác sĩ cùng khoa'}
               </div>
             )}
 

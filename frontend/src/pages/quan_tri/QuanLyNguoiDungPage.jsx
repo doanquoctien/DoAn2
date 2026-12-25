@@ -106,7 +106,7 @@ export default function QuanLyNguoiDungPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-extrabold text-sky-950">Quản lý người dùng & Nhân sự (UC-14)</h1>
+        <h1 className="text-2xl font-extrabold text-sky-950">Quản lý người dùng & Nhân sự</h1>
         <button
           type="button"
           onClick={() => dat_mo_modal_tao(true)}
@@ -220,7 +220,7 @@ export default function QuanLyNguoiDungPage() {
           >
             <div className="flex items-start justify-between border-b border-sky-100 pb-3">
               <div>
-                <h3 className="text-lg font-bold text-sky-950">Tạo tài khoản Nhân viên (UC-14)</h3>
+                <h3 className="text-lg font-bold text-sky-950">Tạo tài khoản Nhân viên</h3>
                 <p className="text-xs text-slate-500">Hỗ trợ cấp tài khoản Lễ tân, Bác sĩ hoặc Quản trị viên</p>
               </div>
               <button

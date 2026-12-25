@@ -191,7 +191,7 @@ public static class DatabaseSchemaUpdater
                 (N'BR07_HAN_CHECKIN_NOSHOW', N'30', N'Số phút quá giờ bắt đầu ca chưa check-in thì đánh dấu NoShow'),
                 (N'BR08_HAN_HOAN_TAC_CHECKIN', N'5', N'Thời hạn Lễ tân được hoàn tác tiếp đón (phút)'),
                 (N'BR09_MOC_NHAC_LICH', N'24,2', N'Các mốc gửi email nhắc lịch trước giờ khám (giờ)'),
-                (N'BR10_CHU_KY', N'5', N'Chu kỳ chạy Bộ định thời Hệ thống UC-16 (phút)')
+                (N'BR10_CHU_KY', N'5', N'Chu kỳ chạy Bộ định thời hệ thống (phút)')
             ) AS src(MaThamSo, GiaTri, MoTa)
             ON target.MaThamSo = src.MaThamSo
             WHEN NOT MATCHED THEN

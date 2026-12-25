@@ -162,7 +162,7 @@ export default function LichKhamBacSiPage() {
   function mo_modal_de_xuat(lh) {
     const so_gio = tinh_so_gio_con_lai(lh.workDate, lh.startTime);
     if (so_gio < 12) {
-      hien_thong_bao('Chỉ có thể gửi đề xuất dời/hủy trước giờ khám ít nhất 12 tiếng (BR04).', 'warning');
+      hien_thong_bao('Chỉ có thể gửi đề xuất dời/hủy trước giờ khám ít nhất 12 tiếng.', 'warning');
       return;
     }
     dat_lich_hen_de_xuat(lh);
@@ -539,7 +539,7 @@ export default function LichKhamBacSiPage() {
             </button>
             <div className="flex items-center gap-2 text-amber-600">
               <CalendarClock className="w-5 h-5" />
-              <h3 className="text-lg font-bold text-sky-950">Đề xuất dời/hủy lịch (UC-07b)</h3>
+              <h3 className="text-lg font-bold text-sky-950">Đề xuất dời/hủy lịch</h3>
             </div>
             <p className="text-xs text-slate-600">
               Lịch hẹn <strong className="font-mono text-sky-700">{lich_hen_de_xuat.appointmentCode}</strong> của bệnh nhân{' '}
